@@ -7,7 +7,7 @@ import Header from '../components/Header.jsx';
 export function Page({ title, picture, tone = '', wide, children, lead }) {
   const { fest, demo } = useSite(); useEffect(() => { document.title = `${title} | AAVAHAN × INNOVOVATE 2027`; }, [title]);
   return <div className={`chamber ${tone}`}><a className="skip" href="#content">Skip to content</a><Header full={false} />{picture && <div className="banner" style={{ backgroundImage: `url(${picture})` }} />}
-    <main id="content" tabIndex={-1} className={`${wide ? 'wide' : ''} ${picture ? 'under' : ''}`}>{demo && <p className="note demo">{fest.notice}</p>}<h1>{title}</h1>{lead && <p className="lead">{lead}</p>}{children}</main><Footer /></div>;
+    <main id="content" tabIndex={-1} className={`${wide ? 'wide' : ''} ${picture ? 'under' : ''}`}>{demo && fest.notice && <p className="note demo">{fest.notice}</p>}<h1>{title}</h1>{lead && <p className="lead">{lead}</p>}{children}</main><Footer /></div>;
 }
 export const Footer = () => <footer className="foot"><nav aria-label="More pages">{[['/schedule', 'Schedule'], ['/about', 'About'], ['/contact', 'Contact'], ['/terms', 'Terms'], ['/refunds', 'Refunds']].map(([h, l]) => <Link key={h} href={h}>{l}</Link>)}</nav><p>Sambalpur University Institute of Information Technology</p></footer>;
 export function Field({ label, hint, area, options, ...p }) {
