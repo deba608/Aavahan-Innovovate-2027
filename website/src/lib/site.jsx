@@ -4,6 +4,7 @@ import { slugOf } from './slug.js';
 
 export async function api(method, path, body) {
   let r; try { r = await fetch('/api' + path, { method, headers: body && !(body instanceof FormData) ? { 'Content-Type': 'application/json' } : undefined, body: body instanceof FormData ? body : body ? JSON.stringify(body) : undefined }); } catch { throw new Error('No connection. Check your internet and try again.'); }
+  if (!r.headers.get('content-type')?.includes('application/json')) throw new Error('Cannot reach the site server. Start it with npm run dev (or npm run demo).');
   const data = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(data.error ?? 'Something went wrong. Try again.'), { status: r.status, code: data.code }); return data;
 }
 
