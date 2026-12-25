@@ -32,3 +32,4 @@ textarea,select{font:inherit;color:inherit;font-weight:400;width:100%;min-height
 .office{display:block}.office>nav{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:0 12px;border:0;border-bottom:1px solid var(--stone)}.office>nav a{flex:none;padding:0 14px;gap:8px}.office>nav .home{margin:0}.office>nav .last{margin:0}.office main{padding-top:24px}}
 @media(max-width:560px){.pair{grid-template-columns:1fr}.times li{grid-template-columns:90px 1fr}.times li>span{grid-column:2}.enter,.card{padding:20px}}
 .ribbon~main .hero{padding-bottom:84px}.ribbon~main .choose{padding-bottom:max(6vh,64px)}.ribbon~main .panel{padding-bottom:64px}.ribbon~main .finale .foot{bottom:58px}.ribbon~main .finale .end{bottom:calc(22vh + 44px)}
+@media(max-width:899px) and (orientation:portrait){.ribbon~main .hero{padding-bottom:278px}.ribbon~main .hero-foot{bottom:76px}}
