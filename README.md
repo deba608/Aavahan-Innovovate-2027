@@ -1,34 +1,50 @@
 # AAVAHAN × INNOVOVATE 2027
 
-**The Realms Awaken** — the official fest website project for Sambalpur University Institute of Information Technology (SUIIT), Burla, scheduled for March 2027.
+**The Realms Awaken** — the official fest website for Sambalpur University Institute of Information Technology (SUIIT), Burla. Scheduled for March 2027.
 
-AAVAHAN (cultural, SUIIT students only) and INNOVOVATE (innovation, open to students from any college) are two kingdoms joined into one experience, with Sambalpuri ikat ornament, 3D gates, an ember dragon, and a royal pass.
+AAVAHAN is the cultural kingdom (SUIIT students only). INNOVOVATE is the innovation kingdom (open to all colleges). One site joins them into a single experience.
 
-## Repository contents
+## Repository
 
-| Path | What's in it |
+| Path | Contents |
 |---|---|
-| `0-project-brief.md` | Confirmed requirements and decisions — the source of truth |
+| `0-project-brief.md` | Confirmed requirements and decisions |
 | `1-refined-prompt.md` | Refined design direction |
-| `2-website-plan.md` | Full site plan: pages, flows, design system, tech approach, phases |
-| `prototype/` | Working interactive homepage prototype (Vite, Three.js, GSAP) |
+| `2-website-plan.md` | Site plan — pages, flows, design system, phases |
+| `prototype/` | Interactive homepage prototype |
+| `website/` | The site — events, registration, payments, passes, Fest office |
 | `assets/logo-options/` | Candidate logos and mark variants |
-| `.gitignore` | Ignores AI assistant files (`.claude/`, etc.), `node_modules/`, build output |
 
-## Run the prototype
+## Getting started
 
 ```bash
+# Prototype → http://localhost:5173
 cd prototype
-npm install
-npm run dev
+npm install && npm run dev
+
+# Website → demo data on :5175 (real data on :5174 with npm run dev)
+cd website
+npm install && npm run demo
 ```
 
-Open http://localhost:5173. Add `?motion=off` for the reduced-motion version. Event dates, categories, and details live in `prototype/src/config.js`.
+Add `?motion=off` to either address for the reduced-motion version. Deployment and admin setup live in `website/README.md`.
+
+## Interface
+
+- Dark obsidian theme — gold accents for AAVAHAN, ice blue for INNOVOVATE
+- Cinzel for titles and numbers, Hanken Grotesk for body text
+- Home is a 3D scroll journey (Three.js): gates, the bridge between kingdoms, the dragon finale
+- Events grid with search and filters; flipping 3D royal pass with QR check-in
+- Student area: email-code sign-in, team invites, UPI payment with proof upload, dashboard, T-shirt orders
+- Fest office (`/admin`) for staff: stats, payment review, camera QR check-in
+- Accessible by default: skip link, keyboard focus, reduced-motion support
 
 ## Status
 
-In progress — logo, exact dates, event details, fees, UPI account, and contact information are still being finalised. See "Still needed" in `0-project-brief.md`.
+Built: all public pages, registration, payments, passes, T-shirt orders and the Fest office.
 
-## Tech direction
+Remaining: sponsors, team and gallery pages (awaiting content), and deployment. Exact dates, fees, UPI account and contacts are still being confirmed.
 
-Next.js + TypeScript, Postgres, React, Three.js, GSAP with Lenis, and Motion. See section 10 of `2-website-plan.md` for the full approach.
+## Tech stack
+
+React 19 · Vite · wouter · Hono · Postgres (PGlite for demo) · Three.js · GSAP + Lenis · Motion

@@ -9,6 +9,18 @@ The whole site: home page, event pages, sign-in, registration, teams, UPI paymen
 
 On this computer sign-in codes appear on screen, and `admin@fest.test` is an admin. Neither is true in production.
 
+## The interface
+
+**Home** (`/`) — a single scroll journey. One fixed Three.js canvas paints every scene behind the page: the castle wall and gates, the bridge between the kingdoms, the dragon at the end. Embers drift. The hero shows both title logos, the dates and a countdown; scrolling flies the camera, and choosing a kingdom flies into it and opens that kingdom's panel. Then the events grid, the royal pass (a CSS 3D card that flips to a QR code), the T-shirt section, and the dragon finale with the footer.
+
+**Everywhere** — dark obsidian background, Cinzel for titles and numbers, Hanken Grotesk for text. Gold is the accent for AAVAHAN; INNOVOVATE switches the accent to ice blue. Buttons are cut-corner gold or ghost dark; touch targets are at least 44 px.
+
+**Student pages** — a quiet centred column (wider where needed) over a scene banner: sign-in by email code, details, team invites by link, payment (UPI ID, transaction ID, screenshot), dashboard, T-shirt order. Status is always a badge: green for confirmed and paid, amber for due and forming, blue for checking, red for rejected.
+
+**Fest office** (`/admin`) — a sidebar layout for staff: overview stats, check-in with a camera QR scanner, payment review with the screenshot beside the facts, registrations, events, T-shirt orders, staff and settings.
+
+**Motion and access** — `?motion=off` on the home address draws the scenes once and keeps them still; `prefers-reduced-motion` does the same automatically. Skip link, visible keyboard focus, and alt text throughout. The canvas lowers its own resolution if the device cannot hold about 40 frames per second, and stops drawing when the tab is hidden or content covers it.
+
 ## Before opening registration
 
 In the Fest office (`/admin`):
