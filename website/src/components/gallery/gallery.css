@@ -1,0 +1,664 @@
+/* ==========================================================
+   THE FROZEN ARCHIVES — Cinematic Night King Gallery
+   Palette: Obsidian #08090D, Midnight #0B1424, Frozen #38BDF8,
+   Ice White #DBEAFE, Antique Gold #C9A66B, Parchment #E7DCC8
+   ========================================================== */
+
+html.fa-lb-open {
+  overflow: hidden;
+}
+
+.fa-section {
+  position: relative;
+  background: #08090D;
+  color: #E7DCC8;
+  isolation: isolate;
+  contain: layout style;
+}
+
+/* Scroll track: snappy smooth pacing */
+.fa-pin-track {
+  position: relative;
+  height: 440vh;
+}
+.fa-pin-track.is-mobile {
+  height: 290vh;
+}
+
+/* Sticky 100vh viewport stage respecting sticky navbar */
+.fa-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  contain: strict;
+  background: #08090D;
+}
+
+.fa-nk-canvas,
+.fa-fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.fa-nk-canvas {
+  z-index: 1;
+}
+.fa-fx-canvas {
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Subtle edge vignette & midnight-blue atmospheric blend */
+.fa-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, #08090D 0%, rgba(8, 9, 13, 0.25) 14%, transparent 32%, transparent 68%, rgba(8, 9, 13, 0.7) 92%, #08090D 100%),
+    radial-gradient(ellipse 90% 80% at 50% 48%, transparent 45%, rgba(8, 9, 13, 0.72) 100%);
+}
+
+.fa-fade-out {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #08090D;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Entrance title overlay (Phase 1) */
+.fa-title-block {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 0 24px;
+}
+.fa-overlay-title {
+  position: absolute;
+  z-index: 12;
+  left: 0;
+  right: 0;
+  bottom: clamp(44px, 9vh, 96px);
+  will-change: transform, opacity;
+}
+.fa-kicker {
+  font: 600 0.78rem/1.2 'Hanken Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #C9A66B;
+  text-shadow: 0 2px 12px #000;
+}
+.fa-title-block h2 {
+  font: 400 clamp(2.1rem, 5.2vw, 4.4rem)/1.08 var(--fest, 'Cinzel', serif);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #DBEAFE;
+  text-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.95),
+    0 0 28px rgba(56, 189, 248, 0.32),
+    0 12px 48px rgba(0, 0, 0, 0.9);
+}
+.fa-subtitle {
+  font: 400 clamp(0.95rem, 1.45vw, 1.2rem)/1.4 var(--title, 'Cinzel', serif);
+  letter-spacing: 0.12em;
+  color: #E7DCC8;
+  text-shadow: 0 2px 14px #000;
+}
+.fa-scroll-cue {
+  margin-top: 10px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  font: 500 0.75rem/1 'Hanken Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(219, 234, 254, 0.85);
+  text-shadow: 0 2px 8px #000;
+}
+.fa-scroll-cue i {
+  width: 1px;
+  height: 30px;
+  background: linear-gradient(to bottom, #38BDF8, transparent);
+  display: block;
+}
+
+/* Floating artifact photograph layer */
+.fa-float-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.fa-float {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(190px, 19vw, 290px);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  opacity: 0;
+  backface-visibility: hidden;
+}
+.fa-float:hover,
+.fa-float:focus-visible {
+  z-index: 20 !important;
+}
+.fa-float:focus-visible {
+  outline: 2px solid #38BDF8;
+  outline-offset: 6px;
+}
+
+/* Artifact frame: lightweight GPU-friendly forged metal border */
+.fa-frame {
+  position: relative;
+  display: block;
+  padding: 6px;
+  background: #0E131B;
+  border: 1px solid rgba(201, 166, 107, 0.52);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+}
+.fa-float.is-inno .fa-frame {
+  border-color: rgba(169, 207, 226, 0.56);
+}
+.fa-frame > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  filter: contrast(1.04) saturate(0.96);
+}
+.fa-frost-sheen {
+  position: absolute;
+  inset: 6px;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(219, 234, 254, 0.14) 0%, transparent 32%, transparent 72%, rgba(56, 189, 248, 0.12) 100%);
+  box-shadow: inset 0 0 14px rgba(11, 20, 36, 0.5);
+}
+
+/* Engraved corner accents */
+.fa-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  border-color: #C9A66B;
+  border-style: solid;
+}
+.is-inno .fa-corner {
+  border-color: #7DD3FC;
+}
+.fa-corner.tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.fa-corner.tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+.fa-corner.bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+.fa-corner.br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+/* Metallic fest logo badge seated physically on the frame */
+.fa-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  background: linear-gradient(145deg, rgba(24, 19, 13, 0.92), rgba(10, 9, 8, 0.94));
+  border: 1px solid rgba(201, 166, 107, 0.72);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
+}
+.fa-badge.is-inno {
+  background: linear-gradient(145deg, rgba(16, 26, 38, 0.92), rgba(8, 12, 18, 0.94));
+  border-color: rgba(169, 207, 226, 0.72);
+}
+.fa-badge img {
+  height: 16px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.fa-caption {
+  display: block;
+  padding: 7px 6px 2px;
+  font: 500 0.72rem/1.2 var(--title, 'Cinzel', serif);
+  letter-spacing: 0.08em;
+  color: #E7DCC8;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Phase 6: Two Realms headers & divider */
+.fa-realms-overlay {
+  position: absolute;
+  inset: clamp(78px, 11vh, 104px) 4vw auto;
+  z-index: 11;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+  opacity: 0;
+  pointer-events: none;
+}
+.fa-realm-head {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+.fa-realm-head img {
+  height: clamp(32px, 4.4vw, 56px);
+  width: auto;
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.95));
+}
+.fa-realm-head span {
+  font: 600 0.72rem/1 'Hanken Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #C9A66B;
+  text-shadow: 0 2px 10px #000;
+}
+.fa-realm-head.is-inno span {
+  color: #7DD3FC;
+}
+.fa-realm-divider {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.fa-realm-divider span {
+  display: block;
+  width: 1px;
+  height: 22px;
+  background: linear-gradient(transparent, rgba(219, 234, 254, 0.55), transparent);
+}
+.fa-realm-divider img {
+  height: 24px;
+  width: auto;
+  opacity: 0.9;
+}
+
+/* Phase 7 reveal overlay */
+.fa-reveal-head {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+}
+.fa-reveal-head .fa-view-all {
+  margin-top: 8px;
+  pointer-events: auto;
+  text-decoration: none;
+}
+.fa-archive-page {
+  background: #08090D;
+}
+.fa-archive-page .fa-archive {
+  border-top: 0;
+  padding-top: 24px;
+}
+.fa-reveal-head h3 {
+  font: 400 clamp(2rem, 4.6vw, 3.8rem)/1.1 var(--fest, 'Cinzel', serif);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #DBEAFE;
+  text-shadow: 0 0 26px rgba(56, 189, 248, 0.28), 0 4px 20px #000;
+}
+.fa-reveal-head p {
+  font: 500 0.95rem/1.4 var(--title, 'Cinzel', serif);
+  letter-spacing: 0.22em;
+  color: #C9A66B;
+}
+
+/* Reduced-motion static hero */
+.fa-static-hero {
+  position: relative;
+  height: min(68vh, 560px);
+  overflow: hidden;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 52px;
+}
+.fa-static-hero > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+.fa-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 9, 13, 0.35), rgba(8, 9, 13, 0.2) 38%, #08090D 100%);
+}
+.fa-static-hero .fa-title-block {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================
+   Interactive Archive Grid
+   ========================================================== */
+.fa-archive {
+  position: relative;
+  background: linear-gradient(180deg, #08090D 0%, #0B1424 18%, #08090D 100%);
+  padding: 72px 0 110px;
+  border-top: 1px solid rgba(56, 189, 248, 0.14);
+}
+.fa-archive-inner {
+  width: min(1240px, 100% - 40px);
+  margin-inline: auto;
+}
+.fa-archive-head {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 14px;
+  margin-bottom: 44px;
+}
+.fa-crest-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+.fa-crest-row img {
+  height: clamp(28px, 3.6vw, 44px);
+  width: auto;
+}
+.fa-crest-row .fa-crest-cross {
+  height: 20px;
+}
+.fa-archive-head h2 {
+  font: 400 clamp(1.9rem, 4.2vw, 3.2rem)/1.12 var(--fest, 'Cinzel', serif);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #DBEAFE;
+}
+.fa-archive-sub {
+  font: 400 0.95rem/1.3 var(--title, 'Cinzel', serif);
+  letter-spacing: 0.2em;
+  color: #C9A66B;
+}
+.fa-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+.fa-filter-chip {
+  min-height: 44px;
+  padding: 0 22px;
+  font: 600 0.85rem/1 'Hanken Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #E7DCC8;
+  background: rgba(11, 20, 36, 0.82);
+  border: 1px solid rgba(201, 166, 107, 0.35);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.fa-filter-chip:hover {
+  border-color: #C9A66B;
+}
+.fa-filter-chip[aria-pressed='true'] {
+  background: #C9A66B;
+  color: #08090D;
+  border-color: #C9A66B;
+}
+.fa-filter-chip.is-inno[aria-pressed='true'] {
+  background: #38BDF8;
+  border-color: #38BDF8;
+  color: #08090D;
+}
+.fa-archive-tally {
+  font-size: 0.88rem;
+  color: rgba(219, 234, 254, 0.7);
+}
+
+.fa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.fa-card {
+  width: 100%;
+  display: grid;
+  gap: 0;
+  padding: 6px;
+  background: linear-gradient(155deg, rgba(20, 26, 36, 0.96), rgba(8, 9, 13, 0.98));
+  border: 1px solid rgba(201, 166, 107, 0.35);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  text-align: left;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.fa-card.is-inno {
+  border-color: rgba(56, 189, 248, 0.34);
+}
+.fa-card:hover,
+.fa-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: #C9A66B;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.78), 0 0 18px rgba(56, 189, 248, 0.14);
+}
+.fa-card.is-inno:hover,
+.fa-card.is-inno:focus-visible {
+  border-color: #38BDF8;
+}
+.fa-card-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #0B1424;
+}
+.fa-card-media > img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.fa-card:hover .fa-card-media > img {
+  transform: scale(1.04);
+}
+.fa-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 6px 4px;
+}
+.fa-card-title {
+  font: 500 0.85rem/1.2 var(--title, 'Cinzel', serif);
+  color: #E7DCC8;
+}
+.fa-card-fest {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #C9A66B;
+}
+.fa-card.is-inno .fa-card-fest {
+  color: #7DD3FC;
+}
+
+/* ==========================================================
+   Fullscreen Lightbox
+   ========================================================== */
+.fa-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(6, 8, 12, 0.94);
+  backdrop-filter: blur(12px);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+}
+.fa-lb-stage {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  max-height: calc(100svh - 48px);
+}
+.fa-lb-frame {
+  position: relative;
+  padding: 8px;
+  background: #08090D;
+  border: 1px solid rgba(201, 166, 107, 0.62);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.9), 0 0 36px rgba(56, 189, 248, 0.16);
+}
+.fa-lb-stage.is-inno .fa-lb-frame {
+  border-color: rgba(56, 189, 248, 0.62);
+}
+.fa-lb-frame img {
+  display: block;
+  max-width: min(82vw, 1180px);
+  max-height: calc(100svh - 170px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.fa-lb-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.fa-lb-meta .fa-badge {
+  position: static;
+}
+.fa-lb-titles {
+  display: grid;
+  gap: 2px;
+}
+.fa-lb-titles strong {
+  font: 400 1.05rem/1.2 var(--title, 'Cinzel', serif);
+  color: #DBEAFE;
+}
+.fa-lb-titles span {
+  font-size: 0.85rem;
+  color: rgba(231, 220, 200, 0.72);
+}
+.fa-lb-btn {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: #DBEAFE;
+  background: rgba(11, 20, 36, 0.85);
+  border: 1px solid rgba(201, 166, 107, 0.45);
+  transition: background 0.2s, border-color 0.2s;
+}
+.fa-lb-btn:hover {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: #38BDF8;
+}
+.fa-lb-close {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 102;
+}
+
+/* ==========================================================
+   Responsive Breakpoints
+   ========================================================== */
+@media (max-width: 1023px) {
+  .fa-float {
+    width: clamp(160px, 23vw, 220px);
+  }
+}
+
+@media (max-width: 767px) {
+  .fa-float {
+    width: min(44vw, 186px);
+  }
+  .fa-frame {
+    padding: 4px;
+  }
+  .fa-frost-sheen {
+    inset: 4px;
+  }
+  .fa-badge {
+    top: 8px;
+    right: 8px;
+    padding: 3px 6px;
+  }
+  .fa-badge img {
+    height: 12px;
+  }
+  .fa-caption {
+    font-size: 0.65rem;
+    padding: 5px 4px 1px;
+  }
+  .fa-realms-overlay {
+    inset: 68px 16px auto;
+    gap: 10px;
+  }
+  .fa-realm-head img {
+    height: 26px;
+  }
+  .fa-realm-head span {
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+  }
+  .fa-realm-divider span {
+    height: 12px;
+  }
+  .fa-realm-divider img {
+    height: 16px;
+  }
+  .fa-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .fa-card-foot {
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 4px 2px;
+  }
+  .fa-card-title {
+    font-size: 0.78rem;
+  }
+  .fa-lightbox {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+  .fa-lb-frame img {
+    max-width: calc(100vw - 48px);
+    max-height: calc(100svh - 210px);
+  }
+  .fa-lb-prev,
+  .fa-lb-next {
+    position: fixed;
+    bottom: 20px;
+    z-index: 102;
+  }
+  .fa-lb-prev { left: 20px; }
+  .fa-lb-next { right: 20px; }
+}
