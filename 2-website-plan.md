@@ -278,3 +278,11 @@ See "Still needed" in `0-project-brief.md`.
 | Event list arrives late | Build with labelled placeholders; admin can add events without code |
 | Cinematic hero is slow on phones | Set the page weight limit now and test on a real mid-range phone in phase 1 |
 | Venue internet fails during check-in | Export a printed list per event each morning |
+
+## Build status, 25 December 2026
+
+Built: home, event pages, sign-in by email code, details, teams with invite links, UPI payment with checking, passes, T-shirt orders, schedule, about, contact, terms, refunds, and the Fest office (overview, check-in, payments, registrations, events, orders, staff, settings).
+
+Not built: sponsors, team and gallery pages (no content yet), warning for overlapping events, one-tap refunds (refunds are sent by hand and recorded).
+
+Not online yet. The steps are in `website/README.md`.

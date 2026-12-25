@@ -1,0 +1,55 @@
+import { useState } from 'react';
+import { Link, useLocation, useSearchParams } from 'wouter';
+import { api, useAction, useLoad, useSite } from '../lib/site.jsx';
+import { KINGDOMS } from '../data.js';
+import { ORDER, REG, clock, day, rupees, safeNext, stamp } from '../lib/format.js';
+import { Badge, Copy, Field, Gate, Page, Problem, Qr, Sure, Wait } from '../chamber/ui.jsx';
+import RoyalPass from '../components/RoyalPass.jsx';
+const kingdom = id => KINGDOMS.find(k => k.id === id);
+
+export function SignIn() {
+  const { demo, setUser } = useSite(), [, go] = useLocation(), [params] = useSearchParams(), next = safeNext(params.get('next')) ?? '/dashboard', [email, setEmail] = useState(''), [code, setCode] = useState(''), [sent, setSent] = useState(null), { busy, error, run, setError } = useAction();
+  const send = e => { e?.preventDefault(); run(async () => { const r = await api('POST', '/auth/code', { email }); setCode(''); setSent(r); }); };
+  const verify = e => { e.preventDefault(); run(async () => { const { user } = await api('POST', '/auth/verify', { email, code }); setUser(user); go(user.ready ? next : `/details?next=${encodeURIComponent(next)}`, { replace: true }); }); };
+  return <Page title="Sign in" picture="/scenes/wall.webp" lead={sent ? undefined : 'We send a 6-digit code to your email. There is no password.'}>
+    {!sent ? <form className="form" onSubmit={send}><Field label="Email" type="email" autoComplete="email" inputMode="email" required autoFocus value={email} onChange={e => setEmail(e.target.value)} hint="SUIIT students: use your college email to join AAVAHAN events." />{demo && <div className="filters" role="group" aria-label="Demo accounts">{[['student@suiit.ac.in', 'SUIIT student'], ['guest@example.com', 'Outside student'], ['admin@fest.test', 'Admin']].map(([m, l]) => <button type="button" key={m} className="chip" aria-pressed={email === m} onClick={() => setEmail(m)}>{l}</button>)}</div>}<Problem>{error}</Problem><button className="btn" disabled={busy}>{busy ? 'Sending…' : 'Send code'}</button></form>
+      : <form className="form" onSubmit={verify}>{sent.testCode ? <p className="note">Email is not connected yet. Your code is <b className="code">{sent.testCode}</b></p> : <p>We sent a code to <b>{email}</b>. It works for 10 minutes. Check spam if you do not see it.</p>}<Field label="6-digit code" className="digits" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9 ]{6,7}" maxLength={7} required autoFocus value={code} onChange={e => setCode(e.target.value)} /><Problem>{error}</Problem><button className="btn" disabled={busy}>{busy ? 'Checking…' : 'Sign in'}</button><div className="acts"><button type="button" className="text" disabled={busy} onClick={() => send()}>Send a new code</button><button type="button" className="text" onClick={() => { setSent(null); setError(''); }}>Change email</button></div></form>}
+  </Page>;
+}
+export function Details() { return <Gate details={false}><DetailsForm /></Gate>; }
+function DetailsForm() {
+  const { user, setUser } = useSite(), [, go] = useLocation(), [params] = useSearchParams(), next = safeNext(params.get('next')) ?? '/dashboard', [f, set] = useState({ name: user.name ?? '', phone: user.phone ?? '', college: user.college ?? '', rollNo: user.rollNo ?? '' }), { busy, error, run } = useAction(), bind = k => ({ value: f[k], onChange: e => set({ ...f, [k]: e.target.value }) });
+  return <Page title="Your details" lead="You fill this in once. We use it for every event."><form className="form" onSubmit={e => { e.preventDefault(); run(async () => { setUser((await api('PUT', '/me', f)).user); go(next, { replace: true }); }); }}>
+    <Field label="Full name" autoComplete="name" required maxLength={80} hint="This name is printed on your pass." {...bind('name')} /><Field label="Mobile number" type="tel" autoComplete="tel" required {...bind('phone')} />{user.isSuiit ? <p className="note">SUIIT student, confirmed by your college email.</p> : <Field label="College" autoComplete="organization" required maxLength={120} {...bind('college')} />}<Field label={user.isSuiit ? 'Roll number' : 'Roll number (optional)'} required={user.isSuiit} maxLength={40} {...bind('rollNo')} />
+    <Problem>{error}</Problem><button className="btn" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button></form></Page>;
+}
+
+export function Dashboard() { return <Gate><Board /></Gate>; }
+function Board() {
+  const { user, setUser } = useSite(), [, go] = useLocation(), page = useLoad('/dashboard'), out = useAction(), order = { payment: 0, forming: 1, checking: 2, confirmed: 3 };
+  return <Page title={`Welcome, ${user.name.split(' ')[0]}`} wide><div className="acts bar"><Link href="/details" className="text">Edit details</Link>{user.role !== 'student' && <Link href="/admin" className="text">Fest office</Link>}<button className="text" disabled={out.busy} onClick={() => out.run(async () => { await api('POST', '/auth/out'); setUser(null); go('/'); })}>Sign out</button></div><Problem>{out.error}</Problem>
+    <Wait of={page}>{({ registrations, shirts }) => { const live = registrations.filter(r => r.status in order).sort((a, b) => order[a.status] - order[b.status]), old = registrations.filter(r => !(r.status in order)), openShirts = shirts.filter(s => s.status !== 'cancelled'); return <>
+      {!live.length && <div className="empty"><h2>No events yet</h2><p>Choose a contest to enter. Your passes will appear here.</p><Link href="/#events" className="btn">See all events</Link></div>}
+      {live.length > 0 && <section><h2>Your events</h2><div className="cards">{live.map(r => <Reg key={r.id} r={r} load={page.load} />)}</div></section>}
+      {openShirts.length > 0 && <section><h2>T-shirts</h2><div className="cards">{openShirts.map(s => <Shirt key={s.code} s={s} load={page.load} />)}</div></section>}
+      {old.length > 0 && <section><h2>Past registrations</h2><ul className="plain">{old.map(r => <li key={r.id}><span>{r.event}</span><Badge s={r.status} names={REG} />{r.order_status?.startsWith('refund') && <Badge s={r.order_status} names={ORDER} />}</li>)}</ul></section>}</>; }}</Wait></Page>;
+}
+function Reg({ r, load }) {
+  const act = useAction(), [, go] = useLocation(), call = (m, p) => act.run(async () => { const out = await api(m, p); await load(); return out; }), need = r.team_min - r.team.length, link = `${location.origin}/join/${r.invite_code}`;
+  return <article className={`card ${r.kingdom}`}><header><h3>{r.event}</h3><Badge s={r.status} names={REG} /></header>{r.team_name && <p>Team {r.team_name}</p>}{r.starts_at && <p>{day(r.starts_at)}, {clock(r.starts_at)}{r.venue && `, ${r.venue}`}</p>}
+    {r.team_max > 1 && <ul className="plain team">{r.team.map(m => <li key={m.id}><span>{m.name}{m.leader && <small> Leader</small>}</span>{r.leader && r.status === 'forming' && !m.leader && <button className="text" disabled={act.busy} aria-label={`Remove ${m.name}`} onClick={() => call('DELETE', `/registrations/${r.id}/members/${m.id}`)}>Remove</button>}</li>)}</ul>}
+    {r.status === 'forming' && (r.leader ? <>{r.team.length < r.team_max && <div className="stack"><p>{need > 0 ? `Invite ${need} more to continue.` : `You can add ${r.team_max - r.team.length} more.`} Send this link to your team.</p><code className="link">{link}</code><Copy text={link} label="Copy invite link" /></div>}{need <= 0 && <Sure className="btn" label="Finish team" ask="Finish this team? You cannot add or remove members after this." yes="Finish team" busy={act.busy} onYes={async () => { const out = await call('POST', `/registrations/${r.id}/finish`); if (out?.order) go(`/pay/${out.order}`); }} />}</> : <p>Your team leader has to finish the team.</p>)}
+    {r.status === 'payment' && <>{r.reason && <p className="problem">Payment not confirmed: {r.reason}</p>}{r.leader ? <Link className="btn" href={`/pay/${r.order_code}`}>Pay {rupees(r.amount)}</Link> : <p>Your team leader has to pay.</p>}<p>Your place is held until {stamp(r.hold_until)}.</p></>}
+    {r.status === 'checking' && <p>We are checking your payment. Your pass appears here once it is approved.</p>}
+    {r.pass_token && r.status === 'confirmed' && <><Link className="btn" href={`/pass/${r.pass_token}`}>Show pass</Link>{r.checked_in_at && <p>Checked in {stamp(r.checked_in_at)}</p>}</>}
+    {r.leader && (['forming', 'payment'].includes(r.status) || (r.status === 'confirmed' && !r.order_code && !r.checked_in_at)) && <Sure label="Cancel registration" ask={`Cancel ${r.event}? ${r.team_max > 1 ? 'The whole team loses' : 'You lose'} this place.`} yes="Cancel registration" busy={act.busy} onYes={() => call('POST', `/registrations/${r.id}/cancel`)} />}
+    {!r.leader && r.status === 'forming' && <MeLeave r={r} call={call} busy={act.busy} />}<Problem>{act.error}</Problem></article>;
+}
+const MeLeave = ({ r, call, busy }) => <Sure label="Leave team" ask={`Leave team ${r.team_name}?`} yes="Leave team" busy={busy} onYes={() => call('DELETE', `/registrations/${r.id}/members/me`)} />;
+function Shirt({ s, load }) {
+  const act = useAction(), { shirt } = useSite(); return <article className="card"><header><h3>Size {s.size}</h3><Badge s={s.status} names={ORDER} /></header><p>Order {s.code}, {rupees(s.amount)}</p>{s.status === 'due' && <>{s.reason && <p className="problem">Payment not confirmed: {s.reason}</p>}<Link className="btn" href={`/pay/${s.code}`}>Pay {rupees(s.amount)}</Link><Sure label="Cancel order" ask="Cancel this T-shirt order?" yes="Cancel order" busy={act.busy} onYes={() => act.run(async () => { await api('POST', `/orders/${s.code}/cancel`); await load(); })} /></>}{s.status === 'checking' && <p>We are checking your payment.</p>}{s.status === 'paid' && <p>We will email you when it is ready.</p>}{s.status === 'ready' && <><Qr text={`SHIRT/${s.pickup_token}`} label="QR code to collect your T-shirt" size={180} /><p>Show this code to collect it{shirt.collect && `: ${shirt.collect}`}.</p></>}<Problem>{act.error}</Problem></article>;
+}
+export function PassPage({ params }) { return <Gate><OnePass token={params.token} /></Gate>; }
+function OnePass({ token }) {
+  const pass = useLoad(`/passes/${token}`), { fest } = useSite(); return <Page title="Royal pass"><Wait of={pass}>{p => { const k = kingdom(p.kingdom), date = p.starts_at ? `${day(p.starts_at)}, ${clock(p.starts_at)}` : fest.date_label; return <div className="one-pass"><RoyalPass k={k} who={p.name} startBack label={`${k.name} pass for ${p.name}. Press to turn it over.`} front={<small>{p.event}</small>} back={<><span className="qr"><Qr text={`${location.origin}/pass/${p.pass_token}`} label="Entry QR code" size={196} /></span><b>{p.event}</b><small>{p.name}</small></>} /><dl><div><dt>Date</dt><dd>{date}</dd></div><div><dt>Place</dt><dd>{p.venue ?? 'SUIIT campus, Burla'}</dd></div>{p.team_name && <div><dt>Team</dt><dd>{p.team_name}</dd></div>}<div><dt>Status</dt><dd>{p.checked_in_at ? `Checked in ${stamp(p.checked_in_at)}` : 'Valid for one entry'}</dd></div></dl><p>Show the QR code at the entrance. Press the pass to turn it over. Take a screenshot in case the network is slow.</p></div>; }}</Wait></Page>;
+}

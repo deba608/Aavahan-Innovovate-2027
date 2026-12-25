@@ -1,7 +1,6 @@
-// All fest content lives here. Add an event to a group and it appears on the site.
+// The two kingdoms and their groups. Events here fill a new database once; after that, change them in the Fest office.
 // `at` is where the group's label sits on the kingdom picture (960 x 540). Group pictures are public/scenes/<id>.webp.
 export const DATE_LABEL = 'March 2027';
-export const FEST_START = null; // set when confirmed, e.g. '2027-03-08T09:00:00+05:30', to start the countdown
 export const KINGDOMS = [
   { id: 'aavahan', name: 'AAVAHAN', side: 'Cultural', who: 'SUIIT students only', short: 'SUIIT only', logo: '/brand/aavahan.webp', w: 849, h: 315,
     groups: [
