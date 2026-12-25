@@ -5,9 +5,10 @@ export const GALLERY_LOGOS = {
 };
 
 /**
- * 160 frames from the 1280×720 source clip. `frames-hd` holds the same frames
- * upscaled to 1920×1080 (Lanczos plus light sharpening) for large and
- * high-density screens, where the 1280 set would be stretched and soft.
+ * 160 frames from the 1280×720 source clip, cleaned and upscaled with
+ * Real-ESRGAN (realesrgan-x4plus) to remove the clip's compression blocks.
+ * `frames-hd` is 2560×1440 for large and high-density screens; `frames` is
+ * the same result at 1280×720 for phones.
  */
 export const NIGHT_KING = {
   frameCount: 160,

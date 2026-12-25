@@ -9,7 +9,7 @@ const WINDOW_BEHIND = 8;
  * Progressive WebP frame loader with priority windowing and LRU cache.
  * Desktop caches all 160 frames once warmed up so scrolling forward and
  * backward is instant with zero mid-scroll network stalls. Large or dense
- * screens get the 1920×1080 set (~13.6 MB); the tier is fixed per visit so
+ * screens get the 2560×1440 set (~9.6 MB); the tier is fixed per visit so
  * the cache never mixes sizes. Frames are decoded before they are handed to
  * the canvas, so drawImage never stalls a scroll frame on a decode.
  */
