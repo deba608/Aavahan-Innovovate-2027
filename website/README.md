@@ -42,9 +42,8 @@ Set `TRUST_PROXY=1` only when a hosting proxy sits in front of the site.
 | Student pages, staff pages | `src/pages` |
 | Rules for registration and payment | `server/app.js`, tests in `test` |
 | Database tables | `server/schema.sql` |
-| Scene pictures | Replace the PNG in `../assets/scenes`, then run `node scenes.mjs` |
-| Logos | Replace the PNG in `../assets/logos`, then run `node prep.mjs` |
+| Scene pictures | Replace the JPG (3072 px wide) in `../assets/scenes`, then run `node scenes.mjs` |
+| Logos | Replace the JPG (3072 px wide) in `../assets/logos`, then run `node prep.mjs` |
 
 Add `?motion=off` to the home address to see the version without scroll scenes.
 
-`src/reactbits` comes from React Bits (MIT + Commons Clause, see its licence file).

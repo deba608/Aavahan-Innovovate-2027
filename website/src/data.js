@@ -4,18 +4,18 @@ export const DATE_LABEL = 'March 2027';
 export const KINGDOMS = [
   { id: 'aavahan', name: 'AAVAHAN', side: 'Cultural', who: 'SUIIT students only', short: 'SUIIT only', logo: '/brand/aavahan.webp', w: 849, h: 315,
     groups: [
-      { id: 'art', name: 'Art & Craft', at: [395, 330], events: ['Rangoli', 'Mehendi', 'Origami', 'Paint Without Brush'] },
-      { id: 'music', name: 'Music', at: [480, 150], events: ['Song Competition', 'Instrumental Music Competition', 'Antakshari', 'Guess the Song', 'Lyrical Bingo'] },
-      { id: 'stage', name: 'Dance & Stage', at: [640, 250], events: ['Dance Competition', 'Traditional Dress / Cultural Walk'] },
-      { id: 'games', name: 'Fun Games', at: [480, 395], events: ['Tug of War', 'Arm Wrestling', 'Musical Chairs', 'Lemon & Spoon Race', 'Guide Your Friends', 'Burst the Balloon', 'Cup Pyramid'] },
+      { id: 'art', name: 'Art & Craft', at: [405, 345], events: ['Rangoli', 'Mehendi', 'Origami', 'Paint Without Brush'] },
+      { id: 'music', name: 'Music', at: [508, 200], events: ['Song Competition', 'Instrumental Music Competition', 'Antakshari', 'Guess the Song', 'Lyrical Bingo'] },
+      { id: 'stage', name: 'Dance & Stage', at: [626, 292], events: ['Dance Competition', 'Traditional Dress / Cultural Walk'] },
+      { id: 'games', name: 'Fun Games', at: [560, 425], events: ['Tug of War', 'Arm Wrestling', 'Musical Chairs', 'Lemon & Spoon Race', 'Guide Your Friends', 'Burst the Balloon', 'Cup Pyramid'] },
     ] },
   { id: 'innovovate', name: 'INNOVOVATE', side: 'Innovation', who: 'Open to students from any college', short: 'Open to all', logo: '/brand/innovovate.webp', w: 1000, h: 401,
     groups: [
-      { id: 'hackathon', name: 'Hackathon', at: [575, 262], events: ['Hackathon'] },
-      { id: 'robotics', name: 'Robotics', at: [640, 160], events: ['Robotics'] },
-      { id: 'coding', name: 'Coding', at: [405, 240], events: ['Coding Contest'] },
-      { id: 'gaming', name: 'Gaming', at: [735, 372], events: ['Gaming / Esports'] },
-      { id: 'prompt', name: 'Prompt War', at: [700, 218], events: ['Prompt War'] },
+      { id: 'hackathon', name: 'Hackathon', at: [530, 392], events: ['Hackathon'] },
+      { id: 'robotics', name: 'Robotics', at: [486, 118], events: ['Robotics'] },
+      { id: 'coding', name: 'Coding', at: [362, 266], events: ['Coding Contest'] },
+      { id: 'gaming', name: 'Gaming', at: [692, 440], events: ['Gaming / Esports'] },
+      { id: 'prompt', name: 'Prompt War', at: [697, 204], events: ['Prompt War'] },
     ] },
 ];
 export const TOWERS = KINGDOMS.flatMap((k, side) => k.groups.map(g => ({ ...g, side, kingdom: k.id })));

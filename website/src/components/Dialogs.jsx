@@ -10,7 +10,7 @@ function Dialog({ open, close, label, className = '', children }) {
 }
 export function EventDialog({ event: e, close }) {
   const { fest } = useSite(), k = e && KINGDOMS.find(x => x.id === e.kingdom), open = e && fest.registration_open && e.status === 'open' && e.seats_left !== 0;
-  return <Dialog open={!!e} close={close} label={e?.name ?? 'Event'} className={k?.id}>{e && <><img className="shot" src={`/scenes/${e.grp}.webp`} width="1100" height="733" alt="" /><h2>{e.name}</h2><p>{k.name}, {e.group_name}</p>
+  return <Dialog open={!!e} close={close} label={e?.name ?? 'Event'} className={k?.id}>{e && <><img className="shot" src={`/scenes/${e.grp}.webp`} width="1800" height="1200" alt="" /><h2>{e.name}</h2><p>{k.name}, {e.group_name}</p>
     <dl><div><dt>Who can join</dt><dd>{who(e)}</dd></div><div><dt>Date</dt><dd>{e.starts_at ? `${day(e.starts_at)}, ${clock(e.starts_at)}` : `${fest.date_label}, day to be announced`}</dd></div>{e.status === 'soon' ? <div><dt>Rules, team size and fee</dt><dd>To be announced</dd></div> : <><div><dt>Team</dt><dd>{team(e)}</dd></div><div><dt>Fee</dt><dd>{fee(e)}</dd></div></>}</dl><Link className="btn" href={`/event/${e.slug}`}>{open ? 'Rules and register' : 'Event page'}</Link></>}</Dialog>;
 }
 export function RegisterDialog({ open, close, showEvents }) {
