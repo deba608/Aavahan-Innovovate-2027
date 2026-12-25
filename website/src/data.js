@@ -1,4 +1,4 @@
-// The two kingdoms and their groups. Events here fill a new database once; after that, change them in the Fest office.
+// The two kingdoms and their groups. Events here fill a new database once; after that, change them in the Fest office (or raise LIST in server/db.js).
 // `at` is where the group's label sits on the kingdom picture (960 x 540). Group pictures are public/scenes/<id>.webp.
 export const DATE_LABEL = 'March 2027';
 export const KINGDOMS = [
@@ -11,11 +11,11 @@ export const KINGDOMS = [
     ] },
   { id: 'innovovate', name: 'INNOVOVATE', side: 'Innovation', who: 'Open to students from any college', short: 'Open to all', logo: '/brand/innovovate.webp', w: 1500, h: 602,
     groups: [
-      { id: 'hackathon', name: 'HackVerse 3.0', at: [530, 392], events: ['HackVerse 3.0'] },
-      { id: 'robotics', name: 'Robotics(Nexus)', at: [486, 118], events: ['Robotics(Nexus)'] },
-      { id: 'designing', name: 'Designing', at: [362, 266], events: ['Designing'] },
-      { id: 'gaming', name: 'Gaming', at: [692, 440], events: ['Gaming / Esports'] },
-      { id: 'prompt', name: 'Prompt War', at: [697, 204], events: ['Prompt War'] },
+      { id: 'coding', name: 'Code & Dev', at: [362, 266], events: ['HackVerse 3.0', 'Competitive Programming', 'Game Dev'] },
+      { id: 'robotics', name: 'Robotics', at: [486, 118], events: ['Robo Race', 'Robo Soccer', 'Line Follower', 'Drone Race'] },
+      { id: 'esports', name: 'Esports', at: [530, 392], events: ['Free Fire', 'BGMI', 'Valorant'], more: 'More games soon' },
+      { id: 'ideas', name: 'Ideas & Expo', at: [697, 204], events: ['Tech Expo', 'IdeaNest'] },
+      { id: 'media', name: 'Design & Media', at: [692, 440], events: ['Edit a Reel', 'Make a Poster'] },
     ] },
 ];
 export const TOWERS = KINGDOMS.flatMap((k, side) => k.groups.map(g => ({ ...g, side, kingdom: k.id })));

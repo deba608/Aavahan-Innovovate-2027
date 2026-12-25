@@ -24,7 +24,7 @@ All decisions are recorded in `0-project-brief.md`, which wins over this plan if
 PUBLIC (Realm mode)
 /                     Home
 /aavahan              Cultural kingdom: 4 groups, 18 events
-/innovovate           Innovation kingdom: 5 events, more later
+/innovovate           Innovation kingdom: 14 events, more games later
 /events               Search and filter across both kingdoms
 /events/[event]       Event details
 /schedule  /about  /gallery  /team  /sponsors  /contact
@@ -63,7 +63,7 @@ One continuous journey. Only one heavy scene is drawn at a time, so phones stay 
                   They meet at the beacon in the middle.
 4  CHOOSE         Pick a kingdom and fly into it. Its event groups are
                   marked on the city.
-5  EVENTS         Nine large picture tiles with all 23 events. Search and filter.
+5  EVENTS         Nine large picture tiles with all 32 events. Search and filter.
 6  ROYAL PASS     3D pass that turns with the cursor and shows your name.
 7  T-SHIRT        Short notice until the design exists.
 8  FINALE         Embers form the AAVAHAN crown, then the INNOVOVATE

@@ -16,7 +16,17 @@ export async function openDb({ url, dir }) {
     db = { q: wrap(lite), tx: fn => lite.transaction(t => fn(wrap(t))), exec: sql => lite.exec(sql), close: () => lite.close() };
   }
   await db.exec(fs.readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
-  const [{ n }] = await db.q('select count(*)::int n from events');
-  if (!n) { let i = 0; for (const k of KINGDOMS) for (const g of k.groups) for (const name of g.events) await db.q('insert into events (slug, name, kingdom, grp, group_name, position, suiit_only) values ($1,$2,$3,$4,$5,$6,$7)', [slugOf(name), name, k.id, g.id, g.name, i++, k.id === 'aavahan']); }
+  await fillEvents(db);
   return db;
 }
+
+// Raise LIST when the event list in src/data.js changes and saved databases should follow. Each database is updated once per number, so later changes in the Fest office stay.
+const LIST = 2, RETIRED = ['hackathon', 'robotics', 'robotics-nexus', 'coding-contest', 'designing', 'gaming-esports', 'prompt-war'];
+export const fillEvents = db => db.tx(async q => {
+  await q('lock table events in share row exclusive mode'); const [seen] = await q("select value from settings where key = 'event_list'"); if (seen?.value.version >= LIST) return;
+  // An old event goes only if nobody has registered for it or worked on it.
+  await q(`delete from events e where slug = any($1) and status = 'soon' and coalesce(description, rules, prize, venue, coordinator, coordinator_phone) is null and starts_at is null and seats is null and fee_suiit = 0 and fee_outside = 0
+    and not exists (select 1 from registrations r where r.event_id = e.id) and not exists (select 1 from event_coordinators c where c.event_id = e.id)`, [RETIRED]);
+  let i = 0; for (const k of KINGDOMS) for (const g of k.groups) for (const name of g.events) await q('insert into events (slug, name, kingdom, grp, group_name, position, suiit_only) values ($1,$2,$3,$4,$5,$6,$7) on conflict (slug) do update set grp = excluded.grp, group_name = excluded.group_name, position = excluded.position', [slugOf(name), name, k.id, g.id, g.name, i++, k.id === 'aavahan']);
+  await q("insert into settings (key, value) values ('event_list', $1::jsonb) on conflict (key) do update set value = excluded.value", [JSON.stringify({ version: LIST })]);
+});
