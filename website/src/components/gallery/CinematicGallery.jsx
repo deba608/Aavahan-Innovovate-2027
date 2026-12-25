@@ -183,7 +183,6 @@ export default function CinematicGallery({ reducedMotion = false }) {
           <img src={NIGHT_KING.poster} alt="The Night King standing amid drifting snow" />
           <div className="fa-vignette" aria-hidden="true" />
           <div className="fa-title-block">
-            <p className="fa-kicker">SUIIT, Sambalpur University</p>
             <h2>The Frozen Archives</h2>
             <p className="fa-subtitle">Memories of INNOVOVATE × AAVAHAN</p>
             <Link className="btn fa-view-all" href="/gallery">View all photos</Link>
@@ -221,7 +220,6 @@ export default function CinematicGallery({ reducedMotion = false }) {
           </div>
 
           <div ref={titleRef} className="fa-title-block fa-overlay-title">
-            <p className="fa-kicker">SUIIT, Sambalpur University</p>
             <h2>The Frozen Archives</h2>
             <p className="fa-subtitle">Memories of INNOVOVATE × AAVAHAN</p>
             <span className="fa-scroll-cue">

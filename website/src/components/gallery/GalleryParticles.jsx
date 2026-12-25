@@ -66,8 +66,8 @@ export default function GalleryParticles({ active, isMobile, progressRef, canvas
           if (hx < -80 || hx > w + 80 || hy < -80 || hy > h + 80) continue;
           const g = ctx.createRadialGradient(hx, hy, 2, hx, hy, radius);
           g.addColorStop(0, `rgba(219, 234, 254, ${alpha})`);
-          g.addColorStop(0.4, `rgba(56, 189, 248, ${alpha * 0.55})`);
-          g.addColorStop(1, 'rgba(56, 189, 248, 0)');
+          g.addColorStop(0.4, `rgba(169, 207, 226, ${alpha * 0.55})`);
+          g.addColorStop(1, 'rgba(169, 207, 226, 0)');
           ctx.fillStyle = g;
           ctx.beginPath();
           ctx.arc(hx, hy, radius, 0, Math.PI * 2);
@@ -77,7 +77,7 @@ export default function GalleryParticles({ active, isMobile, progressRef, canvas
         if (p > 0.12 && p < 0.34 && trailTargetsRef?.current?.length) {
           const trailAlpha = p < 0.22 ? (p - 0.12) / 0.1 : Math.max(0, (0.34 - p) / 0.12);
           ctx.lineWidth = 1.1;
-          ctx.strokeStyle = `rgba(56, 189, 248, ${(trailAlpha * 0.38).toFixed(3)})`;
+          ctx.strokeStyle = `rgba(169, 207, 226, ${(trailAlpha * 0.38).toFixed(3)})`;
           ctx.beginPath();
           for (const target of trailTargetsRef.current) {
             if (!target || target.opacity < 0.05) continue;

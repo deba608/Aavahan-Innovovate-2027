@@ -1,7 +1,7 @@
 /* ==========================================================
    THE FROZEN ARCHIVES — Cinematic Night King Gallery
-   Palette: Obsidian #08090D, Midnight #0B1424, Frozen #38BDF8,
-   Ice White #DBEAFE, Antique Gold #C9A66B, Parchment #E7DCC8
+   Colors come from the site tokens in style.css (--obsidian, --keep,
+   --gold, --ice, --silver) so the section reads as part of the same world.
    ========================================================== */
 
 html.fa-lb-open {
@@ -10,8 +10,8 @@ html.fa-lb-open {
 
 .fa-section {
   position: relative;
-  background: #08090D;
-  color: #E7DCC8;
+  background: var(--obsidian);
+  color: var(--silver);
   isolation: isolate;
   contain: layout style;
 }
@@ -34,7 +34,7 @@ html.fa-lb-open {
   width: 100%;
   overflow: hidden;
   contain: strict;
-  background: #08090D;
+  background: var(--obsidian);
 }
 
 .fa-nk-canvas,
@@ -60,15 +60,15 @@ html.fa-lb-open {
   z-index: 2;
   pointer-events: none;
   background:
-    linear-gradient(180deg, #08090D 0%, rgba(8, 9, 13, 0.25) 14%, transparent 32%, transparent 68%, rgba(8, 9, 13, 0.7) 92%, #08090D 100%),
-    radial-gradient(ellipse 90% 80% at 50% 48%, transparent 45%, rgba(8, 9, 13, 0.72) 100%);
+    linear-gradient(180deg, var(--obsidian) 0%, rgb(12 13 16 / 0.25) 14%, transparent 32%, transparent 68%, rgb(12 13 16 / 0.7) 92%, var(--obsidian) 100%),
+    radial-gradient(ellipse 90% 80% at 50% 48%, transparent 45%, rgb(12 13 16 / 0.72) 100%);
 }
 
 .fa-fade-out {
   position: absolute;
   inset: 0;
   z-index: 3;
-  background: #08090D;
+  background: var(--obsidian);
   opacity: 0;
   pointer-events: none;
 }
@@ -89,27 +89,20 @@ html.fa-lb-open {
   bottom: clamp(44px, 9vh, 96px);
   will-change: transform, opacity;
 }
-.fa-kicker {
-  font: 600 0.78rem/1.2 'Hanken Grotesk', system-ui, sans-serif;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: #C9A66B;
-  text-shadow: 0 2px 12px #000;
-}
 .fa-title-block h2 {
   font: 400 clamp(2.1rem, 5.2vw, 4.4rem)/1.08 var(--fest, 'Cinzel', serif);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #DBEAFE;
+  color: #fff;
   text-shadow:
     0 2px 8px rgba(0, 0, 0, 0.95),
-    0 0 28px rgba(56, 189, 248, 0.32),
+    0 0 28px rgb(169 207 226 / 0.32),
     0 12px 48px rgba(0, 0, 0, 0.9);
 }
 .fa-subtitle {
   font: 400 clamp(0.95rem, 1.45vw, 1.2rem)/1.4 var(--title, 'Cinzel', serif);
   letter-spacing: 0.12em;
-  color: #E7DCC8;
+  color: var(--silver);
   text-shadow: 0 2px 14px #000;
 }
 .fa-scroll-cue {
@@ -126,7 +119,7 @@ html.fa-lb-open {
 .fa-scroll-cue i {
   width: 1px;
   height: 30px;
-  background: linear-gradient(to bottom, #38BDF8, transparent);
+  background: linear-gradient(to bottom, var(--ice), transparent);
   display: block;
 }
 
@@ -148,16 +141,18 @@ html.fa-lb-open {
   background: none;
   cursor: pointer;
   transform-origin: center center;
-  will-change: transform, opacity;
+  /* No will-change: transform here. A layer promoted that way is rasterized
+     once at its base size, so poses scaled past 1 (up to 1.24) read soft.
+     Left unpromoted, the browser re-rasters the photo at its current scale. */
+  will-change: opacity;
   opacity: 0;
-  backface-visibility: hidden;
 }
 .fa-float:hover,
 .fa-float:focus-visible {
   z-index: 20 !important;
 }
 .fa-float:focus-visible {
-  outline: 2px solid #38BDF8;
+  outline: 2px solid var(--gold-bright);
   outline-offset: 6px;
 }
 
@@ -166,8 +161,8 @@ html.fa-lb-open {
   position: relative;
   display: block;
   padding: 6px;
-  background: #0E131B;
-  border: 1px solid rgba(201, 166, 107, 0.52);
+  background: var(--keep);
+  border: 1px solid rgb(200 164 92 / 0.52);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
 }
 .fa-float.is-inno .fa-frame {
@@ -185,8 +180,8 @@ html.fa-lb-open {
   inset: 6px;
   pointer-events: none;
   background:
-    linear-gradient(135deg, rgba(219, 234, 254, 0.14) 0%, transparent 32%, transparent 72%, rgba(56, 189, 248, 0.12) 100%);
-  box-shadow: inset 0 0 14px rgba(11, 20, 36, 0.5);
+    linear-gradient(135deg, rgba(219, 234, 254, 0.14) 0%, transparent 32%, transparent 72%, rgb(169 207 226 / 0.12) 100%);
+  box-shadow: inset 0 0 14px rgb(21 23 28 / 0.5);
 }
 
 /* Engraved corner accents */
@@ -195,11 +190,11 @@ html.fa-lb-open {
   width: 12px;
   height: 12px;
   pointer-events: none;
-  border-color: #C9A66B;
+  border-color: var(--gold);
   border-style: solid;
 }
 .is-inno .fa-corner {
-  border-color: #7DD3FC;
+  border-color: var(--ice);
 }
 .fa-corner.tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
 .fa-corner.tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
@@ -215,7 +210,7 @@ html.fa-lb-open {
   align-items: center;
   padding: 4px 8px;
   background: linear-gradient(145deg, rgba(24, 19, 13, 0.92), rgba(10, 9, 8, 0.94));
-  border: 1px solid rgba(201, 166, 107, 0.72);
+  border: 1px solid rgb(200 164 92 / 0.72);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
 }
 .fa-badge.is-inno {
@@ -234,7 +229,7 @@ html.fa-lb-open {
   padding: 7px 6px 2px;
   font: 500 0.72rem/1.2 var(--title, 'Cinzel', serif);
   letter-spacing: 0.08em;
-  color: #E7DCC8;
+  color: var(--silver);
   text-align: left;
   white-space: nowrap;
   overflow: hidden;
@@ -267,11 +262,11 @@ html.fa-lb-open {
   font: 600 0.72rem/1 'Hanken Grotesk', system-ui, sans-serif;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #C9A66B;
+  color: var(--gold);
   text-shadow: 0 2px 10px #000;
 }
 .fa-realm-head.is-inno span {
-  color: #7DD3FC;
+  color: var(--ice);
 }
 .fa-realm-divider {
   display: grid;
@@ -309,7 +304,7 @@ html.fa-lb-open {
   text-decoration: none;
 }
 .fa-archive-page {
-  background: #08090D;
+  background: var(--obsidian);
 }
 .fa-archive-page .fa-archive {
   border-top: 0;
@@ -319,13 +314,13 @@ html.fa-lb-open {
   font: 400 clamp(2rem, 4.6vw, 3.8rem)/1.1 var(--fest, 'Cinzel', serif);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #DBEAFE;
-  text-shadow: 0 0 26px rgba(56, 189, 248, 0.28), 0 4px 20px #000;
+  color: #fff;
+  text-shadow: 0 0 26px rgb(169 207 226 / 0.28), 0 4px 20px #000;
 }
 .fa-reveal-head p {
   font: 500 0.95rem/1.4 var(--title, 'Cinzel', serif);
   letter-spacing: 0.22em;
-  color: #C9A66B;
+  color: var(--gold);
 }
 
 /* Reduced-motion static hero */
@@ -348,7 +343,7 @@ html.fa-lb-open {
 .fa-vignette {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(8, 9, 13, 0.35), rgba(8, 9, 13, 0.2) 38%, #08090D 100%);
+  background: linear-gradient(180deg, rgb(12 13 16 / 0.35), rgb(12 13 16 / 0.2) 38%, var(--obsidian) 100%);
 }
 .fa-static-hero .fa-title-block {
   position: relative;
@@ -360,9 +355,9 @@ html.fa-lb-open {
    ========================================================== */
 .fa-archive {
   position: relative;
-  background: linear-gradient(180deg, #08090D 0%, #0B1424 18%, #08090D 100%);
+  background: linear-gradient(180deg, var(--obsidian) 0%, var(--keep) 18%, var(--obsidian) 100%);
   padding: 72px 0 110px;
-  border-top: 1px solid rgba(56, 189, 248, 0.14);
+  border-top: 1px solid rgb(169 207 226 / 0.14);
 }
 .fa-archive-inner {
   width: min(1240px, 100% - 40px);
@@ -392,12 +387,12 @@ html.fa-lb-open {
   font: 400 clamp(1.9rem, 4.2vw, 3.2rem)/1.12 var(--fest, 'Cinzel', serif);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #DBEAFE;
+  color: #fff;
 }
 .fa-archive-sub {
   font: 400 0.95rem/1.3 var(--title, 'Cinzel', serif);
   letter-spacing: 0.2em;
-  color: #C9A66B;
+  color: var(--gold);
 }
 .fa-filters {
   display: flex;
@@ -412,23 +407,23 @@ html.fa-lb-open {
   font: 600 0.85rem/1 'Hanken Grotesk', system-ui, sans-serif;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #E7DCC8;
-  background: rgba(11, 20, 36, 0.82);
-  border: 1px solid rgba(201, 166, 107, 0.35);
+  color: var(--silver);
+  background: rgb(21 23 28 / 0.82);
+  border: 1px solid rgb(200 164 92 / 0.35);
   transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 .fa-filter-chip:hover {
-  border-color: #C9A66B;
+  border-color: var(--gold);
 }
 .fa-filter-chip[aria-pressed='true'] {
-  background: #C9A66B;
-  color: #08090D;
-  border-color: #C9A66B;
+  background: var(--gold);
+  color: var(--obsidian);
+  border-color: var(--gold);
 }
 .fa-filter-chip.is-inno[aria-pressed='true'] {
-  background: #38BDF8;
-  border-color: #38BDF8;
-  color: #08090D;
+  background: var(--ice);
+  border-color: var(--ice);
+  color: var(--obsidian);
 }
 .fa-archive-tally {
   font-size: 0.88rem;
@@ -448,30 +443,30 @@ html.fa-lb-open {
   display: grid;
   gap: 0;
   padding: 6px;
-  background: linear-gradient(155deg, rgba(20, 26, 36, 0.96), rgba(8, 9, 13, 0.98));
-  border: 1px solid rgba(201, 166, 107, 0.35);
+  background: linear-gradient(155deg, rgba(20, 26, 36, 0.96), rgb(12 13 16 / 0.98));
+  border: 1px solid rgb(200 164 92 / 0.35);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
   text-align: left;
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 .fa-card.is-inno {
-  border-color: rgba(56, 189, 248, 0.34);
+  border-color: rgb(169 207 226 / 0.34);
 }
 .fa-card:hover,
 .fa-card:focus-visible {
   transform: translateY(-4px);
-  border-color: #C9A66B;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.78), 0 0 18px rgba(56, 189, 248, 0.14);
+  border-color: var(--gold);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.78), 0 0 18px rgb(169 207 226 / 0.14);
 }
 .fa-card.is-inno:hover,
 .fa-card.is-inno:focus-visible {
-  border-color: #38BDF8;
+  border-color: var(--ice);
 }
 .fa-card-media {
   position: relative;
   display: block;
   overflow: hidden;
-  background: #0B1424;
+  background: var(--keep);
 }
 .fa-card-media > img {
   width: 100%;
@@ -492,16 +487,16 @@ html.fa-lb-open {
 }
 .fa-card-title {
   font: 500 0.85rem/1.2 var(--title, 'Cinzel', serif);
-  color: #E7DCC8;
+  color: var(--silver);
 }
 .fa-card-fest {
   font-size: 0.7rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #C9A66B;
+  color: var(--gold);
 }
 .fa-card.is-inno .fa-card-fest {
-  color: #7DD3FC;
+  color: var(--ice);
 }
 
 /* ==========================================================
@@ -529,12 +524,12 @@ html.fa-lb-open {
 .fa-lb-frame {
   position: relative;
   padding: 8px;
-  background: #08090D;
-  border: 1px solid rgba(201, 166, 107, 0.62);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.9), 0 0 36px rgba(56, 189, 248, 0.16);
+  background: var(--obsidian);
+  border: 1px solid rgb(200 164 92 / 0.62);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.9), 0 0 36px rgb(169 207 226 / 0.16);
 }
 .fa-lb-stage.is-inno .fa-lb-frame {
-  border-color: rgba(56, 189, 248, 0.62);
+  border-color: rgb(169 207 226 / 0.62);
 }
 .fa-lb-frame img {
   display: block;
@@ -558,7 +553,7 @@ html.fa-lb-open {
 }
 .fa-lb-titles strong {
   font: 400 1.05rem/1.2 var(--title, 'Cinzel', serif);
-  color: #DBEAFE;
+  color: #fff;
 }
 .fa-lb-titles span {
   font-size: 0.85rem;
@@ -569,14 +564,14 @@ html.fa-lb-open {
   height: 48px;
   display: grid;
   place-items: center;
-  color: #DBEAFE;
-  background: rgba(11, 20, 36, 0.85);
-  border: 1px solid rgba(201, 166, 107, 0.45);
+  color: #fff;
+  background: rgb(21 23 28 / 0.85);
+  border: 1px solid rgb(200 164 92 / 0.45);
   transition: background 0.2s, border-color 0.2s;
 }
 .fa-lb-btn:hover {
-  background: rgba(56, 189, 248, 0.18);
-  border-color: #38BDF8;
+  background: rgb(169 207 226 / 0.18);
+  border-color: var(--ice);
 }
 .fa-lb-close {
   position: fixed;

@@ -1,9 +1,12 @@
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { GALLERY_LOGOS } from '../../data/gallery.js';
 
 /**
  * Accessible fullscreen lightbox with keyboard navigation (ArrowLeft/ArrowRight/Escape),
  * backdrop click close, touch swipe support, body scroll lock, and focus restoration.
+ * Rendered into <body>: the gallery section uses `contain: layout`, which would
+ * otherwise become the containing block for this fixed overlay and push it off-screen.
  */
 export default function GalleryLightbox({ photos, index, onClose, onNavigate }) {
   const closeBtnRef = useRef(null);
@@ -16,7 +19,7 @@ export default function GalleryLightbox({ photos, index, onClose, onNavigate }) 
     if (!isOpen) return;
     triggerRef.current = document.activeElement;
     document.documentElement.classList.add('fa-lb-open');
-    closeBtnRef.current?.focus();
+    closeBtnRef.current?.focus({ preventScroll: true });
 
     const onKey = (e) => {
       if (e.key === 'Escape') onClose();
@@ -28,7 +31,7 @@ export default function GalleryLightbox({ photos, index, onClose, onNavigate }) 
       window.removeEventListener('keydown', onKey);
       document.documentElement.classList.remove('fa-lb-open');
       if (triggerRef.current && typeof triggerRef.current.focus === 'function') {
-        triggerRef.current.focus();
+        triggerRef.current.focus({ preventScroll: true });
       }
     };
   }, [isOpen, index, photos.length, onClose, onNavigate]);
@@ -49,9 +52,10 @@ export default function GalleryLightbox({ photos, index, onClose, onNavigate }) 
     }
   };
 
-  return (
+  return createPortal(
     <div
       className="fa-lightbox"
+      data-lenis-prevent
       role="dialog"
       aria-modal="true"
       aria-label={`${photo.title} — ${photo.fest}`}
@@ -116,6 +120,7 @@ export default function GalleryLightbox({ photos, index, onClose, onNavigate }) 
           <path d="M9 5l7 7-7 7" />
         </svg>
       </button>
-    </div>
+    </div>,
+    document.body
   );
 }

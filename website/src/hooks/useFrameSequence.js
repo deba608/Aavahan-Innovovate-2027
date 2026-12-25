@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { NIGHT_KING } from '../data/gallery.js';
+import { NIGHT_KING, wantsHdFrames } from '../data/gallery.js';
 
 const CONCURRENCY = 4;
 const WINDOW_AHEAD = 14;
@@ -7,11 +7,16 @@ const WINDOW_BEHIND = 8;
 
 /**
  * Progressive WebP frame loader with priority windowing and LRU cache.
- * Desktop caches all 160 frames (7 MB compressed) once warmed up so scrolling
- * forward and backward is instant with zero mid-scroll network stalls.
+ * Desktop caches all 160 frames once warmed up so scrolling forward and
+ * backward is instant with zero mid-scroll network stalls. Large or dense
+ * screens get the 1920×1080 set (~13.6 MB); the tier is fixed per visit so
+ * the cache never mixes sizes. Frames are decoded before they are handed to
+ * the canvas, so drawImage never stalls a scroll frame on a decode.
  */
 export function useFrameSequence({ active, isMobile = false, frameCount = NIGHT_KING.frameCount, onFrameReady }) {
   const maxCache = isMobile ? 80 : frameCount;
+  const hdRef = useRef(null);
+  if (hdRef.current === null) hdRef.current = !isMobile && wantsHdFrames();
   const cacheRef = useRef(new Map());
   const inflightRef = useRef(new Set());
   const queueRef = useRef([]);
@@ -52,7 +57,7 @@ export function useFrameSequence({ active, isMobile = false, frameCount = NIGHT_
 
       const img = new Image();
       img.decoding = 'async';
-      img.onload = () => {
+      const done = () => {
         inflightRef.current.delete(idx);
         runningRef.current -= 1;
         if (!mountedRef.current) return;
@@ -61,12 +66,13 @@ export function useFrameSequence({ active, isMobile = false, frameCount = NIGHT_
         onReadyRef.current?.(idx, img);
         pump();
       };
+      img.onload = () => { img.decode ? img.decode().then(done, done) : done(); };
       img.onerror = () => {
         inflightRef.current.delete(idx);
         runningRef.current -= 1;
         if (mountedRef.current) pump();
       };
-      img.src = NIGHT_KING.frameUrl(idx);
+      img.src = NIGHT_KING.frameUrl(idx, hdRef.current);
     }
   }, [frameCount, touch]);
 

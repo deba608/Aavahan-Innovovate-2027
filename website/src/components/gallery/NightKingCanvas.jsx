@@ -2,8 +2,10 @@ import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 import { NIGHT_KING } from '../../data/gallery.js';
 
 /**
- * High-performance HTML5 canvas renderer for the 1280×720 Night King frame sequence.
- * - Caps DPR to 1.25 desktop / 1 mobile (matching source resolution without wasted overdraw).
+ * High-performance HTML5 canvas renderer for the Night King frame sequence.
+ * - Backing store follows the screen's pixel density (capped at 2), so the
+ *   browser never stretches the canvas a second time after drawImage.
+ * - High-quality smoothing for the frame scale-up.
  * - Retains the last rendered frame while new frames decode (zero blank flashes).
  * - Preserves aspect ratio and keeps the Night King's face clear across viewports.
  */
@@ -51,6 +53,8 @@ const NightKingCanvas = forwardRef(function NightKingCanvas({ getFrame, isMobile
     sizeRef.current.drawRect = rect;
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
     ctx.fillStyle = '#08090D';
     ctx.fillRect(0, 0, w, h);
     ctx.drawImage(img, rect.x, rect.y, rect.w, rect.h);
@@ -90,8 +94,8 @@ const NightKingCanvas = forwardRef(function NightKingCanvas({ getFrame, isMobile
     if (!canvas) return;
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      // Source frames are 1280×720; capping DPR eliminates redundant 4× pixel fill lag
-      const dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
+      // Match device pixels (cap 2): a lower backing store gets upscaled again by the browser and reads soft
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = Math.max(1, Math.round(rect.width));
       const h = Math.max(1, Math.round(rect.height));
       canvas.width = Math.round(w * dpr);
