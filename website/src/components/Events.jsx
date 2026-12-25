@@ -9,7 +9,7 @@ export default function Events({ filter, setFilter, ui }) {
     <p className="tally" aria-live="polite">{total} {total === 1 ? 'event' : 'events'}</p>
     <div ref={box}>{shown.map(k => <section key={k.id} className={`realm ${k.id}`} aria-label={k.name}><header><h3>{k.name}</h3><p>{k.who}</p></header>
       <ul className="tiles">{k.groups.map(g => <li key={g.id} id={`group-${g.id}`}><div className="tile">
-        <img src={`/scenes/${g.id}.webp`} width="1800" height="1200" alt="" loading="lazy" /><div className="tile-body"><h4>{g.name}</h4><ul className="picks">{g.events.map(e => <li key={e.slug}><button onClick={() => ui.openEvent(e)}>{e.name}</button></li>)}</ul></div></div></li>)}</ul></section>)}</div>
+        <img src={`/scenes/${g.id}.webp`} width="1800" height="1200" alt="" loading="lazy" /><div className="tile-body"><div className="tile-head"><h4>{g.name}</h4>{g.more && <p>{g.more}</p>}</div><ul className="picks">{g.events.map(e => <li key={e.slug}><button onClick={() => ui.openEvent(e)}>{e.name}</button></li>)}</ul></div></div></li>)}</ul></section>)}</div>
     {!total && <p className="none">No event matches that search. <button className="text" onClick={() => setFilter({ kingdom: 'all', q: '' })}>Show all events</button></p>}
   </div></section>;
 }

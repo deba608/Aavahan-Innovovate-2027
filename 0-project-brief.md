@@ -27,9 +27,14 @@ Your confirmed answers, 25 December 2026. If another document disagrees with thi
 | | | | Burst the Balloon |
 | | | | Cup Pyramid |
 
-### INNOVOVATE: 5 so far, open to students from any college
+### INNOVOVATE: 14 so far, open to students from any college
 
-Hackathon, Robotics, Coding Contest, Gaming / Esports, Prompt War. More will be added later.
+| Code & Dev | Robotics | Esports | Ideas & Expo | Design & Media |
+|---|---|---|---|---|
+| HackVerse 3.0 | Robo Race | Free Fire | Tech Expo | Edit a Reel |
+| Competitive Programming | Robo Soccer | BGMI | IdeaNest | Make a Poster |
+| Game Dev | Line Follower | Valorant | | |
+| | Drone Race | More games later | | |
 
 ## Registration, payment and shop
 
