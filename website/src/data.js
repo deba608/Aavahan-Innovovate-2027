@@ -1,4 +1,4 @@
-// The two kingdoms and their groups. Events here fill a new database once; after that, change them in the Fest office.
+// The two kingdoms and their groups. Events here fill a new database once; after that, change them in the Fest office (or raise LIST in server/db.js).
 // `at` is where the group's label sits on the kingdom picture (960 x 540). Group pictures are public/scenes/<id>.webp.
 export const DATE_LABEL = 'March 2027';
 export const KINGDOMS = [
