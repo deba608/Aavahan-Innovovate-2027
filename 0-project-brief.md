@@ -54,6 +54,12 @@ Hackathon, Robotics, Coding Contest, Gaming / Esports, Prompt War. More will be 
 - [ ] Which innovation events charge, and how much
 - [ ] UPI ID or QR, and the account holder's name
 - [ ] T-shirt design, price, sizes and last order date
-- [ ] How to prove a student is from SUIIT (proposed: college email, with ID card check at the desk)
+- [x] How to prove a student is from SUIIT: `suiit.ac.in` email (an ID card check at the desk is still a proposal)
 - [ ] Contact email, phone numbers and social links
 - [ ] Team, sponsors and past photographs
+
+## Needed to go online
+
+- [x] Email domain of SUIIT student accounts: `suiit.ac.in`
+- [ ] Admin email addresses
+- [ ] Hosting, database, email sending and domain
