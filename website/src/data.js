@@ -2,14 +2,14 @@
 // `at` is where the group's label sits on the kingdom picture (960 x 540). Group pictures are public/scenes/<id>.webp.
 export const DATE_LABEL = 'March 2027';
 export const KINGDOMS = [
-  { id: 'aavahan', name: 'AAVAHAN', side: 'Cultural', who: 'SUIIT students only', short: 'SUIIT only', logo: '/brand/aavahan.webp', w: 849, h: 315,
+  { id: 'aavahan', name: 'AAVAHAN', side: 'Cultural', who: 'SUIIT students only', short: 'SUIIT only', logo: '/brand/aavahan.webp', w: 1300, h: 482,
     groups: [
       { id: 'art', name: 'Art & Craft', at: [405, 345], events: ['Rangoli', 'Mehendi', 'Origami', 'Paint Without Brush'] },
       { id: 'music', name: 'Music', at: [508, 200], events: ['Song Competition', 'Instrumental Music Competition', 'Antakshari', 'Guess the Song', 'Lyrical Bingo'] },
       { id: 'stage', name: 'Dance & Stage', at: [626, 292], events: ['Dance Competition', 'Traditional Dress / Cultural Walk'] },
       { id: 'games', name: 'Fun Games', at: [560, 425], events: ['Tug of War', 'Arm Wrestling', 'Musical Chairs', 'Lemon & Spoon Race', 'Guide Your Friends', 'Burst the Balloon', 'Cup Pyramid'] },
     ] },
-  { id: 'innovovate', name: 'INNOVOVATE', side: 'Innovation', who: 'Open to students from any college', short: 'Open to all', logo: '/brand/innovovate.webp', w: 1000, h: 401,
+  { id: 'innovovate', name: 'INNOVOVATE', side: 'Innovation', who: 'Open to students from any college', short: 'Open to all', logo: '/brand/innovovate.webp', w: 1500, h: 602,
     groups: [
       { id: 'hackathon', name: 'HackVerse 3.0', at: [530, 392], events: ['HackVerse 3.0'] },
       { id: 'robotics', name: 'Robotics', at: [486, 118], events: ['Robotics'] },
