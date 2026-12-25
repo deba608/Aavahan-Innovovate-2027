@@ -1,0 +1,23 @@
+{
+  "name": "aavahan-innovovate-prototype",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "vite --port 5173 --strictPort",
+    "build": "vite build"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/hanken-grotesk": "^5.3.1",
+    "gsap": "^3.15.1",
+    "opentype.js": "^2.0.2",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "vite": "^8.4.6"
+  },
+  "private": true
+}

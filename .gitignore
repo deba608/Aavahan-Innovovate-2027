@@ -1,0 +1,24 @@
+# AI assistant / agent files
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.opencode/
+.cursor/
+.cursorrules
+.windsurf/
+.codex/
+.gemini/
+.aider*
+.ai/
+*.ai.md
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+.vite/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp

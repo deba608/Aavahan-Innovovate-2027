@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AAVAHAN × INNOVOVATE 2027 | The Realms Awaken</title>
+<meta name="theme-color" content="#0c0d10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5L5 10L0 5Z' fill='%23c8a45c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<a class="skip" href="#kingdom">Skip to the kingdom map</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="logo" href="#top">[Festival logo]</a>
+  <nav aria-label="Main"><a href="#kingdom">Kingdom map</a><a href="#events">Events</a></nav>
+  <a class="btn primary small" href="#events">Register</a>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="title">
+    <div class="sticky">
+      <div class="hero-copy">
+        <h1 id="title"><span class="sr">AAVAHAN × INNOVOVATE 2027</span><img id="title-art" src="/title.svg" width="1239" height="530" alt=""></h1>
+        <div class="hero-rest">
+          <p class="tagline">The Realms Awaken</p>
+          <p class="where"><span id="dates">[Dates]</span> · [Venue], SUIIT</p>
+          <dl class="count" id="count">
+            <div><dd data-u="d">––</dd><dt>days</dt></div><div><dd data-u="h">––</dd><dt>hours</dt></div>
+            <div><dd data-u="m">––</dd><dt>minutes</dt></div><div><dd data-u="s">––</dd><dt>seconds</dt></div>
+          </dl>
+          <div class="acts"><a class="btn primary" href="#events">Register now</a><a class="btn" href="#kingdom">Explore the kingdom</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="kingdom" id="kingdom" aria-labelledby="k-title">
+    <div class="sticky">
+      <div class="k-head"><h2 id="k-title">Wake the realms</h2><p id="k-help">Scroll, or choose a realm to light its beacon.</p></div>
+      <div class="k-labels" id="labels" aria-hidden="true"></div>
+      <div class="k-panel">
+        <ul id="realms"></ul>
+        <div class="k-detail" id="detail" aria-live="polite" hidden><h3></h3><p></p><div class="acts"><a class="btn primary" href="#events">View events</a><button class="btn" type="button" id="back">Back to map</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="events" id="events" aria-labelledby="e-title">
+    <h2 id="e-title">Events</h2>
+    <div class="filters" id="filters" role="group" aria-label="Filter events by category"></div>
+    <p class="result" id="result" aria-live="polite"></p>
+    <div class="cards" id="cards"></div>
+  </section>
+</main>
+<footer>AAVAHAN × INNOVOVATE 2027, SUIIT. Interactive prototype. Text in brackets is waiting for real content.</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-t"><h3 id="dlg-t"></h3><p></p><form method="dialog"><button class="btn primary">Close</button></form></dialog>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
