@@ -176,7 +176,15 @@ export const MOBILE_FORMATIONS = [
   {
     name: 'Reveal',
     at: 1.0,
-    poses: Array.from({ length: CAST_LENGTH }, () => ({ x: 0, y: 0.55, scale: 0.6, rotation: 0, opacity: 0, zIndex: 1 })),
+    // Fade out where they stand, as on desktop: sliding to the centre piled the
+    // four photos on top of each other under the reveal heading.
+    poses: [
+      { x: 0.46, y: 0.18, scale: 0.78, rotation: 0, opacity: 0, zIndex: 4 },
+      { x: -0.46, y: 0.18, scale: 0.78, rotation: 0, opacity: 0, zIndex: 4 },
+      { x: 0.46, y: 0.56, scale: 0.78, rotation: 0, opacity: 0, zIndex: 4 },
+      { x: -0.46, y: 0.56, scale: 0.78, rotation: 0, opacity: 0, zIndex: 4 },
+      H(1), H(1), H(1), H(1), H(1), H(1), H(1), H(1),
+    ],
   },
 ];
 
