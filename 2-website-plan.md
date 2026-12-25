@@ -230,7 +230,7 @@ With reduced motion on, the scenes are drawn once and stay still. Without WebGL,
 - **Hosted services** for sign-in codes, email, images and payments. Exact providers are chosen at the start of build, once decision 2 is settled.
 - **Public pages are cached**, so a social media spike does not reach the database. Seat counts load live.
 - **React** for the whole site.
-- **Three.js** turns each scene picture into a relief with real depth, and draws the gates, fire, snow and embers. The pass uses CSS 3D.
+- **Three.js** shows each scene picture flat and still, and draws the opening gates, dragon fire, light snow and embers. The pass uses CSS 3D.
 - **GSAP with Lenis** for scroll scenes and smooth scrolling. **Motion** for page changes, pop-ups and buttons.
 - **React Bits** for a few effects, restyled to fit. **AutoAnimate** for filtered lists.
 - **Not used:** React Spring and Anime.js. They repeat what GSAP and Motion already do.
