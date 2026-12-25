@@ -7,6 +7,7 @@ import { createStage } from './stage/index.js';
 import Header from './components/Header.jsx';
 import { Journey, StillHome } from './components/Journey.jsx';
 import Events from './components/Events.jsx';
+import CinematicGallery from './components/gallery/CinematicGallery.jsx';
 import Pass from './components/Pass.jsx';
 import Finale from './components/Finale.jsx';
 import { Link } from 'wouter';
@@ -49,6 +50,7 @@ export default function App() {
       <Events filter={filter} setFilter={setFilter} ui={ui} />
       <Pass />
       <section className="shirt" id="tshirt"><div className="wrap"><h2>Fest T-shirt</h2><div className="stack"><p>{shirt.open ? 'Choose your size, pay by UPI QR and collect it on campus.' : 'The design, price and sizes will be announced. You will pay by UPI QR and collect it on campus.'}</p>{shirt.open && <Link className="btn" href="/tshirt">Order a T-shirt</Link>}</div></div></section>
+      <CinematicGallery reducedMotion={calm} />
       <Finale stage={full ? stage : null} full={full} ui={ui} />
     </main>
     <EventDialog event={event} close={() => setEvent(null)} />
