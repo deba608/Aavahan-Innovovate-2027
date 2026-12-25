@@ -13,7 +13,7 @@ function When() {
   const left = FEST_START ? Math.max(0, new Date(FEST_START) - now) / 1000 : 0;
   return <p className="when"><strong>{DATE_LABEL}</strong><span>SUIIT campus, Burla</span>{left > 0 && <span className="count" role="timer">{[[86400, 'days', 1e9], [3600, 'hrs', 24], [60, 'min', 60], [1, 'sec', 60]].map(([d, l, m]) => <b key={l}>{String(Math.floor(left / d) % m).padStart(2, '0')}<small>{l}</small></b>)}</span>}</p>;
 }
-const Titles = () => <><h1><img src="/brand/aavahan.webp" width="849" height="315" alt="AAVAHAN" /><i aria-label="and">×</i><img src="/brand/innovovate.webp" width="1000" height="401" alt="INNOVOVATE 2027" /></h1><img className="tagline" src="/brand/tagline.webp" width="692" height="47" alt="Beyond the Wall of Ordinary" /></>;
+const Titles = () => <><h1><img src="/brand/aavahan.webp" width="1300" height="482" alt="AAVAHAN" /><img className="cross" src="/brand/cross.webp" width="360" height="355" alt="and" /><img src="/brand/innovovate.webp" width="1500" height="602" alt="INNOVOVATE 2027" /></h1><img className="tagline" src="/brand/tagline.webp" width="1200" height="82" alt="Beyond the Wall of Ordinary" /></>;
 
 function KingdomPanel({ side, tower, setTower, close, ui }) {
   const { kingdoms } = useSite(), k = kingdoms[side], g = tower == null ? null : k.groups.find(q => q.id === TOWERS[tower].id), box = useRef(null); useEffect(() => { box.current?.focus({ preventScroll: true }); }, [side]);
@@ -36,7 +36,7 @@ export function Journey({ stage, ui }) {
       ScrollTrigger.create({ trigger: root.current, start: 'top top', end: 'bottom top', onLeave: () => { stage.state.on = false; }, onEnterBack: () => { stage.state.scene = 'film'; stage.state.on = true; } });
       function run(p) { const a = clamp(p / SPLIT), b = clamp((p - SPLIT) / (1 - SPLIT)), land = p > SPLIT; if (p < 1) stage.state.scene = 'film'; stage.state.g = a; stage.state.l = b;
         hero.progress(a); lines.progress(b); const r = b > .74; setReady(r); if (!r) { setSide(null); setTower(null); } root.current.classList.toggle('at-land', land); }
-      gsap.from('.hero-top h1 img, .hero-top h1 i, .hero-top .tagline', { opacity: 0, y: 26, filter: 'blur(10px)', duration: 1.5, stagger: .22, ease: 'power3.out', delay: .5 });
+      gsap.from('.hero-top h1 img, .hero-top .tagline', { opacity: 0, y: 26, filter: 'blur(10px)', duration: 1.5, stagger: .22, ease: 'power3.out', delay: .5 });
     }, root); return () => ctx.revert(); }, [stage]);
   useEffect(() => { stage?.focus(side, tower); }, [stage, side, tower]);
   useEffect(() => { if (side == null) return; const f = e => { if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return; tower != null ? setTower(null) : setSide(null); }; addEventListener('keydown', f); return () => removeEventListener('keydown', f); }, [side, tower]);
