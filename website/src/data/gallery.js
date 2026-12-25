@@ -22,7 +22,48 @@ export const cinematicCast = [
   { id: 'aav-9132', fest: 'AAVAHAN', src: '/gallery/thumbs/IMG_9132.webp', w: 400, h: 300, alt: 'AAVAHAN moment', title: 'Night Chorus' },
   { id: 'inno-8295', fest: 'INNOVOVATE', src: '/gallery/thumbs-innovovate/IMG_8295.webp', w: 400, h: 300, alt: 'INNOVOVATE moment', title: 'Spark Lab' },
   { id: 'aav-9148', fest: 'AAVAHAN', src: '/gallery/thumbs/IMG_9148.webp', w: 400, h: 300, alt: 'AAVAHAN moment', title: 'Dusk Dance' },
+  { id: 'aav-9168', fest: 'AAVAHAN', src: '/gallery/thumbs/IMG_9168.webp', w: 400, h: 300, alt: 'AAVAHAN moment', title: 'Drum Circle' },
+  { id: 'aav-9206', fest: 'AAVAHAN', src: '/gallery/thumbs/IMG_9206.webp', w: 400, h: 300, alt: 'AAVAHAN moment', title: 'Bonfire' },
 ];
+
+/**
+ * Night King hand positions through the scroll, read off the frame sequence.
+ * Points are normalized to the drawn frame (0..1 on each axis); `left` is the
+ * hand on the viewer's left. `energy` (0..1) drives the blue hand glow: it
+ * builds as the arms start to rise and fades before the final reveal.
+ */
+const HAND_KEYS = [
+  // [progress, leftX, leftY, rightX, rightY]
+  [0.00, 0.42, 0.60, 0.57, 0.62],
+  [0.17, 0.42, 0.64, 0.58, 0.62],
+  [0.25, 0.40, 0.68, 0.60, 0.66],
+  [0.32, 0.33, 0.70, 0.67, 0.67],
+  [0.40, 0.21, 0.47, 0.79, 0.44],
+  [0.50, 0.16, 0.46, 0.83, 0.44],
+  [0.62, 0.08, 0.49, 0.92, 0.44],
+  [0.75, 0.06, 0.54, 0.95, 0.53],
+  [0.87, 0.03, 0.61, 0.97, 0.60],
+  [1.00, 0.01, 0.70, 0.99, 0.70],
+];
+
+const smooth = (a, b, x) => {
+  const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+export function sampleHandPositions(progress) {
+  const p = Math.max(0, Math.min(1, progress || 0));
+  let i = 1;
+  while (i < HAND_KEYS.length - 1 && HAND_KEYS[i][0] < p) i++;
+  const a = HAND_KEYS[i - 1], b = HAND_KEYS[i];
+  const t = (p - a[0]) / (b[0] - a[0] || 1);
+  const lerp = (k) => a[k] + (b[k] - a[k]) * t;
+  return {
+    left: [lerp(1), lerp(2)],
+    right: [lerp(3), lerp(4)],
+    energy: smooth(0.1, 0.24, p) * (1 - smooth(0.85, 0.94, p)),
+  };
+}
 
 export const galleryPhotos = [
   // INNOVOVATE
