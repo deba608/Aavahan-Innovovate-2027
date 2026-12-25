@@ -12,7 +12,7 @@ export const KINGDOMS = [
   { id: 'innovovate', name: 'INNOVOVATE', side: 'Innovation', who: 'Open to students from any college', short: 'Open to all', logo: '/brand/innovovate.webp', w: 1000, h: 401,
     groups: [
       { id: 'hackathon', name: 'HackVerse 3.0', at: [530, 392], events: ['HackVerse 3.0'] },
-      { id: 'robotics', name: 'Robotics', at: [486, 118], events: ['Robotics'] },
+      { id: 'robotics', name: 'Robotics(Nexus)', at: [486, 118], events: ['Robotics(Nexus)'] },
       { id: 'coding', name: 'Coding', at: [362, 266], events: ['Coding Contest'] },
       { id: 'gaming', name: 'Gaming', at: [692, 440], events: ['Gaming / Esports'] },
       { id: 'prompt', name: 'Prompt War', at: [697, 204], events: ['Prompt War'] },
