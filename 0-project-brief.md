@@ -11,7 +11,7 @@ Your confirmed answers, 25 December 2026. If another document disagrees with thi
 | Date | March 2027. First or second week expected, exact dates not fixed |
 | On the site until then | "March 2027", no countdown. The countdown switches on when the date is confirmed |
 | Identity | Two fests joined: AAVAHAN (cultural) and INNOVOVATE (innovation) |
-| Tagline | The Realms Awaken |
+| Tagline | Beyond the Wall of Ordinary |
 
 ## Events
 
@@ -40,15 +40,15 @@ Hackathon, Robotics, Coding Contest, Gaming / Esports, Prompt War. More will be 
 
 ## Look
 
-- Homepage moments: 3D gates opening, clash of two kingdoms, ember dragon, 3D royal pass.
+- Homepage moments: gates in the Wall opening, clash of two kingdoms, embers that become a fire-breathing dragon, 3D royal pass.
 - Sound: yes, off until the visitor turns it on. Original or free-licence sounds only.
 - Ornament: Sambalpuri ikat geometry.
-- Title: supplied Game of Thrones font. You are getting written permission from CJSfonts. Cinzel is the backup.
-- Logo: being designed. Options are in `assets/logo-options`.
+- Logos: your AAVAHAN crown, INNOVOVATE dragon and tagline art, in `assets/logos`.
+- Headings: your Game of Thrones font. Cinzel covers numbers and punctuation.
+- Pictures: realistic film-style scenes in the mood of Game of Thrones, made for this fest. No stills, characters or crests from the show. Originals are in `assets/scenes`.
 
 ## Still needed
 
-- [ ] Logo choice
 - [ ] Exact dates
 - [ ] For each event: one-line description, rules, solo or team size, day, time, place, coordinator, prize
 - [ ] Which innovation events charge, and how much
@@ -57,4 +57,3 @@ Hackathon, Robotics, Coding Contest, Gaming / Esports, Prompt War. More will be 
 - [ ] How to prove a student is from SUIIT (proposed: college email, with ID card check at the desk)
 - [ ] Contact email, phone numbers and social links
 - [ ] Team, sponsors and past photographs
-- [ ] Font permission

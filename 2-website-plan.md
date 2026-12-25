@@ -7,7 +7,7 @@ Status: draft for approval, 25 December 2026. Items marked **Proposed** are desi
 | Rough prompt | Problem | Refined |
 |---|---|---|
 | "Game of Thrones-inspired" | Copying its names, sigils or lettering risks a takedown and looks like fan art | Same mood, original world |
-| "The Realms Awaken" as a tagline only | The theme would be decoration | It becomes the interaction: a dark kingdom lights up as you explore |
+| The first tagline, "The Realms Awaken" (now replaced by "Beyond the Wall of Ordinary") | The theme would be decoration | It becomes the interaction: a dark kingdom lights up as you explore |
 | Cinematic everywhere, but clean dashboards | Two opposite styles with no rule | Two named modes, Realm and Chamber, sharing one component set |
 | Gold, crimson, silver and parchment | No jobs assigned, so everything competes | Each colour has one job |
 | 12 pages | Missing policies, check-in, confirmation and 404 | Added |
@@ -56,20 +56,19 @@ ADMIN (Chamber mode)
 One continuous journey. Only one heavy scene is drawn at a time, so phones stay smooth.
 
 ```text
-1  THE GATES      Closed 3D gates split gold and ice. Title, "March 2027",
-                  Register, Explore. Scrolling opens them.
-2  THE CLASH      Fire-gold AAVAHAN lights on the left, ice INNOVOVATE on
-                  the right. Two fronts of light meet in the middle.
-3  THE BRIDGE     Where they meet, a bridge builds itself. Both kingdoms
-                  are now visible and clickable.
-4  CHOOSE         Fly into a kingdom. Its event towers rise:
-                  AAVAHAN has 4 groups, INNOVOVATE has 5 events.
-5  EVENTS         Featured cards with search and filters.
-6  ROYAL PASS     A 3D pass turns with the cursor. Sample name, clearly marked.
-7  SHOP           T-shirt, once the design exists.
-8  ABOUT, TEAM, SPONSORS, GALLERY   Hidden until real content exists.
-9  EMBER DRAGON   All beacons lit. The dragon crosses the sky above the
-                  final Register button and footer.
+1  THE WALL       A giant wall, half firelit, half frozen. Your logos,
+                  tagline, "March 2027", Register. The gates swing open.
+2  THROUGH        The camera flies through to a dark, sleeping bridge.
+3  THE CLASH      Fire sweeps in from the left, ice from the right.
+                  They meet at the beacon in the middle.
+4  CHOOSE         Pick a kingdom and fly into it. Its event groups are
+                  marked on the city.
+5  EVENTS         Nine large picture tiles with all 23 events. Search and filter.
+6  ROYAL PASS     3D pass that turns with the cursor and shows your name.
+7  T-SHIRT        Short notice until the design exists.
+8  FINALE         Embers form the AAVAHAN crown, then the INNOVOVATE
+                  dragon, then a living dragon that breathes fire above
+                  the last Register button.
 ```
 
 A "Skip to events" link is always available, so nobody has to scroll through the show to register.
@@ -80,14 +79,14 @@ A "Skip to events" link is always available, so nobody has to scroll through the
 |---|---|---|
 | Side | Cultural | Innovation |
 | Light | Fire gold `#C8A45C` with crimson | Ice blue `#A9CFE2` with silver |
-| Architecture | Stepped temple towers, domes, pillars | Angular spires, rings, moving mechanisms |
+| Setting | Red-stone temple city at sunset, inspired by Kalinga towers | Frozen mountain citadel with great bronze rings |
 | Weather | Drifting embers | Light snow |
 | Sound | Low drum, fire | Wind, metal chimes |
 | Who can join | SUIIT students | Students from any college |
 
 - Gold stays the colour of main buttons in both kingdoms, so Register always looks the same.
 - Every event shows "SUIIT only" or "Open to all" on its card, before a student starts the form.
-- New innovation events added in admin appear as new towers without code changes.
+- New innovation events added in admin appear as new tiles without code changes.
 - Plain buttons and a list do everything the 3D map does.
 
 ## 6. Core flows
@@ -183,7 +182,7 @@ Chamber mode uses an obsidian main button. Error red always has an icon and text
 
 | Role | Font | Desktop / mobile |
 |---|---|---|
-| Festival title | Artwork from the supplied Game of Thrones font; `×` and `2027` in Cinzel, because that font has no numerals | 680 / 304 px wide |
+| Festival title | Your logo artwork; headings use the supplied Game of Thrones font, with Cinzel for numbers and punctuation | 680 / 304 px wide |
 | Display | Cinzel Bold | 88 / 44 px |
 | H1 | Cinzel Bold | 54 / 32 px |
 | H2 | Cinzel Bold | 38 / 26 px |
@@ -216,7 +215,7 @@ Final sizes are adjusted after testing the full festival title beside the real l
 |---|---|
 | Hero load | The beacon lights the castle outward, then the 3D title rises letter by letter |
 | Scroll from hero | The camera flies through the splitting title and into fog, arriving above the 3D map |
-| Map | A stepped ikat terrace and tower rise, fog parts and contour lines turn gold, 1.7 s. Triggered by scroll, hover, tap or keyboard |
+| Kingdoms | Fire and ice light meet across the bridge while scrolling; choosing a kingdom flies the camera into it |
 | Choosing a realm | The camera flies to it, 1.3 s |
 | Event card | Tilts towards the cursor and its motif lights |
 | Confirmation | Wax seal presses onto the pass, 600 ms, once |
@@ -231,7 +230,7 @@ With reduced motion on, the scenes are drawn once and stay still. Without WebGL,
 - **Hosted services** for sign-in codes, email, images and payments. Exact providers are chosen at the start of build, once decision 2 is settled.
 - **Public pages are cached**, so a social media spike does not reach the database. Seat counts load live.
 - **React** for the whole site.
-- **Three.js** for the gates, kingdoms, dragon and pass. It loads on Home and the pass page only.
+- **Three.js** turns each scene picture into a relief with real depth, and draws the gates, fire, snow and embers. The pass uses CSS 3D.
 - **GSAP with Lenis** for scroll scenes and smooth scrolling. **Motion** for page changes, pop-ups and buttons.
 - **React Bits** for a few effects, restyled to fit. **AutoAnimate** for filtered lists.
 - **Not used:** React Spring and Anime.js. They repeat what GSAP and Motion already do.
@@ -276,7 +275,6 @@ See "Still needed" in `0-project-brief.md`.
 |---|---|
 | Checking screenshots by hand gets slow | Queue sorted oldest first, clear waiting time for students, two people assigned; a gateway can be added later |
 | Fake or reused screenshots | Unique transaction ID, and approval only after checking the account |
-| The Game of Thrones title font is marked "All Rights Reserved" and copies the show's lettering | Get written permission from its maker (CJSfonts) before launch, or switch the title to Cinzel |
 | Event list arrives late | Build with labelled placeholders; admin can add events without code |
 | Cinematic hero is slow on phones | Set the page weight limit now and test on a real mid-range phone in phase 1 |
 | Venue internet fails during check-in | Export a printed list per event each morning |
