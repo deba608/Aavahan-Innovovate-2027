@@ -29,23 +29,20 @@ export default function SchedulePage() {
   const [view, setView] = useState('map');
   const [activeId, setActiveId] = useState(dayFromUrl);
   const [hoverId, setHoverId] = useState(null);
-  const [stacked, setStacked] = useState(() => window.innerWidth < 1100);
   const [mobile, setMobile] = useState(() => window.innerWidth < 600);
   const decreeRef = useRef(null);
+  const pinRefs = useRef({});
 
   const active = useMemo(() => SCHEDULE_DAYS.find(d => d.id === activeId) || null, [activeId]);
   const theme = active?.theme || 'default';
 
   useEffect(() => { document.title = 'Schedule | AAVAHAN × INNOVOVATE 2027'; }, []);
   useEffect(() => {
-    const wide = window.matchMedia('(min-width: 1100px)');
     const phone = window.matchMedia('(max-width: 599px)');
-    const onWide = () => setStacked(!wide.matches);
     const onPhone = () => setMobile(phone.matches);
-    onWide(); onPhone();
-    wide.addEventListener('change', onWide);
+    onPhone();
     phone.addEventListener('change', onPhone);
-    return () => { wide.removeEventListener('change', onWide); phone.removeEventListener('change', onPhone); };
+    return () => phone.removeEventListener('change', onPhone);
   }, []);
 
   // Opening cinematic — once per session, skippable.
@@ -67,6 +64,14 @@ export default function SchedulePage() {
     try { sessionStorage.setItem(INTRO_KEY, '1'); } catch {}
   }
 
+  useEffect(() => {
+    if (introDone || reduce) return;
+    const onKey = (e) => { if (e.key === 'Escape') finishIntro(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [introDone, reduce]);
+
   const openDay = useCallback((id) => {
     setView('map');
     setActiveId(id);
@@ -77,9 +82,11 @@ export default function SchedulePage() {
   }, [reduce]);
 
   const closeDay = useCallback(() => {
+    const lastId = activeId;
     setActiveId(null);
     syncUrl(null);
-  }, []);
+    if (lastId) pinRefs.current[lastId]?.focus();
+  }, [activeId]);
 
   useEffect(() => {
     if (!active) return;
@@ -160,6 +167,7 @@ export default function SchedulePage() {
                       return (
                         <button
                           key={d.id}
+                          ref={(el) => { if (el) pinRefs.current[d.id] = el; else delete pinRefs.current[d.id]; }}
                           className={`sch-pin theme-${d.theme} ${isActive ? 'active' : ''} ${subdued ? 'subdued' : ''}`}
                           style={{ left: `${d.pin.x}%`, top: `${d.pin.y}%`, '--tone': d.accent, '--tone-soft': d.accentSoft }}
                           onClick={() => openDay(d.id)}
@@ -238,7 +246,7 @@ export default function SchedulePage() {
               <p className="sch-intro-kicker">Aavahan × Innovovate</p>
               <h2 className="sch-intro-title">The Chronicles of the Fest</h2>
               <p className="sch-intro-sub">Six days. Seven kingdoms. One epic convergence.</p>
-              <button className="sch-intro-enter" onClick={finishIntro}>Explore the Realm</button>
+              <button className="sch-intro-enter" onClick={finishIntro} autoFocus>Explore the Realm</button>
               <button className="sch-intro-skip" onClick={finishIntro}>Skip intro</button>
             </div>
           </motion.div>
