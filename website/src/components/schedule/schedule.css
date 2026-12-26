@@ -582,7 +582,7 @@
 @media (max-width: 1099px) {
   .sch-stage, .sch-stage.is-open { grid-template-columns: 1fr; gap: 22px; }
   .sch-map-wrap, .sch-stage.is-open .sch-map-wrap {
-    max-width: min(100%, 900px, calc((100svh - 310px) * 16 / 9));
+    max-width: min(100%, 900px, max(280px, calc((100svh - 310px) * 16 / 9)));
   }
   .sch-decree { max-height: none; }
 }
@@ -603,6 +603,7 @@
   .sch-sub { font-size: 0.84rem; }
   .sch-view-toggle { gap: 18px; }
   .sch-table-edge { padding: 5px; }
+  .sch-pin { padding: 5px; }
   .sch-pin-base { width: 34px; height: 34px; }
   .sch-pin-face { width: 30px; height: 30px; }
   .sch-pin-label { display: none; }
