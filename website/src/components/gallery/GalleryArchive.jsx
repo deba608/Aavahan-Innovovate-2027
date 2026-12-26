@@ -23,7 +23,7 @@ export default function GalleryArchive({ photos, filter, setFilter, onSelect }) 
             <img src={GALLERY_LOGOS.AAVAHAN} alt="" />
           </div>
           <h2>The Legacy Continues</h2>
-          <p className="fa-archive-sub">INNOVOVATE × AAVAHAN 2027</p>
+          <p className="fa-archive-sub">AAVAHAN × INNOVOVATE 2027</p>
           <div className="fa-filters" role="group" aria-label="Filter gallery memories">
             {FILTERS.map(([key, label]) => (
               <button
