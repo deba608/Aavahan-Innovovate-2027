@@ -184,7 +184,7 @@ export default function CinematicGallery({ reducedMotion = false }) {
           <div className="fa-vignette" aria-hidden="true" />
           <div className="fa-title-block">
             <h2>The Frozen Archives</h2>
-            <p className="fa-subtitle">Memories of INNOVOVATE × AAVAHAN</p>
+            <p className="fa-subtitle">Memories of AAVAHAN × INNOVOVATE</p>
             <Link className="btn fa-view-all" href="/gallery">View all photos</Link>
           </div>
         </div>
@@ -221,7 +221,7 @@ export default function CinematicGallery({ reducedMotion = false }) {
 
           <div ref={titleRef} className="fa-title-block fa-overlay-title">
             <h2>The Frozen Archives</h2>
-            <p className="fa-subtitle">Memories of INNOVOVATE × AAVAHAN</p>
+            <p className="fa-subtitle">Memories of AAVAHAN × INNOVOVATE</p>
             <span className="fa-scroll-cue">
               <span>Scroll to awaken the archives</span>
               <i aria-hidden="true" />
@@ -246,7 +246,7 @@ export default function CinematicGallery({ reducedMotion = false }) {
 
           <div ref={revealRef} className="fa-reveal-head">
             <h3>The Legacy Continues</h3>
-            <p>INNOVOVATE × AAVAHAN 2027</p>
+            <p>AAVAHAN × INNOVOVATE 2027</p>
             <Link className="btn fa-view-all" href="/gallery">View all photos</Link>
           </div>
         </div>

@@ -24,7 +24,7 @@ export default function GalleryPage() {
       title="Gallery"
       picture="/gallery/night-king/frames/frame_0100.webp"
       wide
-      lead="All memories from INNOVOVATE × AAVAHAN at SUIIT."
+      lead="All memories from AAVAHAN × INNOVOVATE at SUIIT."
     >
       <div className="fa-archive-page">
         <GalleryArchive
