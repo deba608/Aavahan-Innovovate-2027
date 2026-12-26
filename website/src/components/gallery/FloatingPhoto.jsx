@@ -3,7 +3,7 @@ import { GALLERY_LOGOS } from '../../data/gallery.js';
 
 /**
  * Metallic fantasy artifact frame for floating scroll-choreographed photographs.
- * Uses actual INNOVOVATE / AAVAHAN logos physically seated on the frame edge.
+ * Uses actual AAVAHAN / INNOVOVATE logos physically seated on the frame edge.
  */
 const FloatingPhoto = forwardRef(function FloatingPhoto({ photo, onSelect }, ref) {
   const isInno = photo.fest === 'INNOVOVATE';
