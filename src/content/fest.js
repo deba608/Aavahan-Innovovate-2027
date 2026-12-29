@@ -27,13 +27,14 @@ export const POLICY = {
   refunds: '',
 };
 
+// Orders open on the T-shirt page once price, upi and form are all filled in.
 export const SHIRT = {
-  description: '',
-  price: 0, // in rupees; 0 means "to be announced"
-  sizes: [], // e.g. ['S', 'M', 'L', 'XL']
-  collect: '', // where and when to collect it on campus
-  picture: '', // e.g. '/merch/shirt.webp' inside public/
-  form: '', // Google Form for orders
+  price: 399, // in rupees, for one T-shirt; 0 means "to be announced"
+  sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'], // spelled exactly as in the Google Form
+  upi: 'merch27@ptyes', // the account that receives the money
+  payee: 'Debashish Pradhan',
+  form: 'https://docs.google.com/forms/d/e/1FAIpQLSd4OUiB-_IHNDnliy-DhUsnWaAn0PddB-OIm1XgXXVHJANh3Q/viewform',
+  formEntries: { name: 'entry.1396249991', roll: 'entry.1391671428', size: 'entry.1960667250' }, // from the form's pre-filled link
 };
 
 // Details per event, keyed by the event's address name (the part after /event/ in its link).

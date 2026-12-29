@@ -1,0 +1,45 @@
+.order { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 72px); align-items: start; margin-top: 32px; }
+.order-shirt { position: sticky; top: 96px; display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; }
+.order-photo { grid-column: 1 / -1; aspect-ratio: 1; overflow: hidden; background: radial-gradient(circle at 50% 42%, #3a3324, var(--keep) 68%); border-bottom: 2px solid var(--gold); }
+.order-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; transform: scale(1.12); }
+.order-photo img.back { object-position: 50% 55%; }
+.order-shirt .price { line-height: 1.2; color: var(--gold-bright); }
+
+.order-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.order-options button, .order-options span { display: grid; place-items: center; min-width: 52px; min-height: 48px; padding: 0 16px; background: var(--stone); color: #fff; cursor: pointer; transition: background .2s, color .2s; }
+.order-options button:hover, .order-options span:hover { background: var(--line); }
+.order-options button[aria-pressed=true], .order-options input:checked + span { background: var(--gold); color: var(--obsidian); font-weight: 600; }
+.order-options input:focus-visible + span { outline: 2px solid var(--gold-bright); outline-offset: 4px; }
+.sizes label { position: relative; }
+
+.order-steps { list-style: none; padding: 0; counter-reset: step; }
+.order-steps > li { counter-increment: step; position: relative; display: grid; gap: 20px; justify-items: start; padding: 0 0 44px 64px; }
+.order-steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--gold); color: var(--gold-bright); font: 600 1.1rem var(--title); }
+.order-steps > li:not(:last-child)::after { content: ''; position: absolute; left: 20px; top: 40px; bottom: 0; width: 1px; background: var(--line); }
+.order-steps > li:last-child { padding-bottom: 0; }
+.order-steps > li > * { max-width: 100%; }
+.order-steps h2 { margin: 0; min-height: 40px; display: flex; align-items: center; }
+.order-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; }
+.order-wait { width: 100%; padding: 28px 24px; border: 1px dashed #6b7480; color: var(--silver); }
+
+.order-pay { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; width: 100%; padding: 24px; background: var(--keep); border-top: 2px solid var(--gold); }
+.order-qr { align-self: start; min-height: 304px; background: #fff; color: #15171c; text-align: center; font-weight: 600; padding-bottom: 14px; }
+.order-qr img { width: 100%; }
+.order-to { min-width: 0; }
+.order-to dd { overflow-wrap: anywhere; font-weight: 600; }
+.order-upi { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; }
+
+@media (max-width: 899px) {
+  .order { grid-template-columns: minmax(0, 1fr); }
+  .order-shirt { position: static; }
+  .order-shirt { width: min(100%, 480px); }
+  .order-to .btn { width: 100%; margin-bottom: 12px; }
+}
+@media (max-width: 640px) {
+  .order-steps > li { padding-left: 0; }
+  .order-steps > li::after { display: none; }
+  .order-steps h2 { padding-left: 54px; }
+  .order-fields, .order-pay { grid-template-columns: minmax(0, 1fr); }
+  .order-pay { padding: 18px; }
+  .order-qr { width: min(100%, 280px); justify-self: center; }
+}

@@ -3,8 +3,8 @@ import { Route, Switch, useLocation } from 'wouter';
 import { MotionConfig } from 'motion/react';
 import './styles/pages.css';
 const Home = lazy(() => import('./pages/Home.jsx')), GalleryPage = lazy(() => import('./pages/Gallery.jsx')), from = (load, name) => lazy(() => load().then(m => ({ default: m[name] }))), fest = () => import('./pages/Fest.jsx');
-const TeamPage = lazy(() => import('./pages/Team.jsx'));
-const EventPage = from(fest, 'EventPage'), ShirtPage = from(fest, 'ShirtPage'), About = from(fest, 'About'), Contact = from(fest, 'Contact'), Policy = from(fest, 'Policy'), NotFound = from(fest, 'NotFound');
+const TeamPage = lazy(() => import('./pages/Team.jsx')), ShirtPage = lazy(() => import('./pages/Shirt.jsx'));
+const EventPage = from(fest, 'EventPage'), About = from(fest, 'About'), Contact = from(fest, 'Contact'), Policy = from(fest, 'Policy'), NotFound = from(fest, 'NotFound');
 const Schedule = lazy(() => import('./components/schedule/SchedulePage.jsx'));
 class Catch extends Component { state = { bad: false }; static getDerivedStateFromError() { return { bad: true }; } render() { return this.state.bad ? <div className="empty crash"><h1>This page could not open</h1><button className="btn" onClick={() => location.reload()}>Reload</button></div> : this.props.children; } }
 function Pages() {

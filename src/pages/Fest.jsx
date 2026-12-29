@@ -1,7 +1,7 @@
 import { Link } from 'wouter';
 import { formOf, useSite } from '../lib/site.jsx';
 import { KINGDOMS } from '../content/kingdoms.js';
-import { clock, day, fee, rupees, team, who } from '../lib/format.js';
+import { clock, day, fee, team, who } from '../lib/format.js';
 import { Page } from '../components/Page.jsx';
 import Reveal from '../components/Reveal.jsx';
 const Text = ({ children }) => children.split(/\n{2,}/).map((p, i) => <p key={i} className="prose">{p}</p>);
@@ -16,10 +16,6 @@ function Enter({ e }) {
   const link = formOf(e);
   if (!link) return <p className="note">Registration opens soon.</p>;
   return <div className="stack"><a className="btn" href={link} target="_blank" rel="noreferrer">Register on Google Forms</a><small>The form opens in a new tab.</small></div>;
-}
-export function ShirtPage() {
-  const { shirt, fest } = useSite(), on = fest.registration_open && shirt.form && shirt.price;
-  return <Page title="Fest T-shirt" wide={!!shirt.picture}><div className={shirt.picture ? 'split' : ''}>{shirt.picture && <img className="shirt-pic" src={shirt.picture} alt="Fest T-shirt design" />}<div className="stack">{shirt.description && <Text>{shirt.description}</Text>}{!shirt.price ? <p className="note">The design, price and sizes will be announced.</p> : <><p className="price">{rupees(shirt.price)}</p>{shirt.sizes.length > 0 && <p>Sizes: {shirt.sizes.join(', ')}</p>}<p>Collect it on campus{shirt.collect && `: ${shirt.collect}`}. There is no delivery.</p>{on ? <a className="btn" href={shirt.form} target="_blank" rel="noreferrer">Order on Google Forms</a> : <p className="note">Orders open soon.</p>}</>}</div></div></Page>;
 }
 export function About() { const { contact, fest, events } = useSite(); return <Page title="About the fest" picture="/scenes/aavahan.webp"><Reveal variant="body" delay={0.5} className="prose">AAVAHAN × INNOVOVATE 2027 is the annual techno-cultural fest of Sambalpur University Institute of Information Technology (SUIIT), Burla. It is planned for {fest.date_label}.</Reveal><Reveal variant="body" delay={0.7} className="prose">AAVAHAN is the cultural kingdom, for SUIIT students. INNOVOVATE is the innovation kingdom, open to students from any college. Together they hold {events.length} events.</Reveal>{contact.about && <Text>{contact.about}</Text>}<Link className="btn" href="/#events">See all events</Link></Page>; }
 export function Contact() { const { contact: c, events } = useSite(), people = events.filter(e => e.coordinator); return <Page title="Contact" picture="/scenes/ideas.webp">{c.email || c.phone || c.instagram ? <dl>{c.email && <div><dt>Email</dt><dd><a href={`mailto:${c.email}`}>{c.email}</a></dd></div>}{c.phone && <div><dt>Phone</dt><dd><a href={`tel:${c.phone.replace(/[^\d+]/g, '')}`}>{c.phone}</a></dd></div>}{c.instagram && <div><dt>Instagram</dt><dd><a href={c.instagram} target="_blank" rel="noreferrer">Open Instagram</a></dd></div>}</dl> : <p>Contact details will be announced.</p>}<h2>Place</h2><p>SUIIT campus, Burla, Odisha</p>{people.length > 0 && <><h2>Event coordinators</h2><ul className="plain">{people.map(e => <li key={e.slug}><span>{e.name}</span><span>{e.coordinator} {e.coordinator_phone}</span></li>)}</ul></>}</Page>; }

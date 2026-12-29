@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { gsap } from 'gsap';
 import { Link } from 'wouter';
 import { calm, phone } from '../lib/motion.js';
+import { SHIRT } from '../content/fest.js';
 import './royal-armoury.css';
 
 const MERCH = {
@@ -10,7 +11,7 @@ const MERCH = {
   title: 'Official Edition T‑Shirt',
   description:
     'An exclusive fest edition crafted for the realm. Carry the spirit of innovation and culture with the official INNOVOVATE × AAVAHAN 2027 merchandise.',
-  price: 449,
+  price: SHIRT.price,
   originalPrice: 499,
   frontImage: '/merch/merch-front.png',
   backImage: '/merch/merch-back.png',
